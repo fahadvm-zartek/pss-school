@@ -1,0 +1,62 @@
+@theme {
+  --font-rounded: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --radius-school-card: 1.75rem;
+  --radius-school-panel: 2.5rem;
+  --radius-school-field: 1.25rem;
+  --shadow-school-card: 0 10px 32px -22px rgb(15 43 92 / 24%);
+}
+
+@utility school-surface {
+  @apply rounded-school-panel;
+}
+
+@utility school-card {
+  @apply rounded-school-card border border-school-line bg-school-paper shadow-school-card;
+}
+
+@utility school-photo {
+  @apply rounded-school-card;
+}
+
+/* Explicit opt-in scopes keep the complete hero outside the new theme. */
+@layer utilities {
+  .bubbly-theme {
+    @apply font-rounded font-medium;
+  }
+
+  .bubbly-theme .font-editorial {
+    @apply font-rounded font-bold tracking-tight;
+  }
+
+  .bubbly-theme :is(h1, h2, h3, h4) {
+    @apply font-rounded font-extrabold;
+  }
+
+  .bubbly-theme .school-eyebrow {
+    @apply font-bold;
+  }
+
+  .bubbly-theme :is(button, summary) {
+    @apply rounded-full font-bold transition-colors duration-200;
+  }
+
+  .bubbly-theme [role='button']:not(figure) {
+    @apply rounded-school-card;
+  }
+
+  .bubbly-theme :is(input, select, textarea) {
+    @apply rounded-school-field;
+  }
+
+  .bubbly-theme [role='dialog'] {
+    @apply rounded-school-panel shadow-school-card;
+  }
+
+  .bubbly-theme :is(.school-button, .school-button-light) {
+    @apply rounded-full px-7 font-bold shadow-school-card;
+  }
+
+  .bubbly-theme .school-link {
+    @apply max-w-full rounded-full border-0 bg-school-navy/5 px-5 py-3 font-bold text-school-navy hover:bg-school-navy/10;
+  }
+}

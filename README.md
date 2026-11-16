@@ -1,0 +1,131 @@
+# PSS Public School frontend
+
+School homepage built with React, strict TypeScript, Vite, Tailwind CSS, and Lucide icons.
+
+## Run locally
+
+```sh
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+If PowerShell blocks `npm.ps1`, use `npm.cmd` in the commands above and below.
+
+## Check and build
+
+```sh
+npm run lint
+npm test
+npm run build
+```
+
+Production files are generated in `dist/`. Use `npm run preview` to serve that build.
+
+The homepage includes responsive navigation, school sections, search, noticeboard,
+and admission enquiry modals. Admission submission is a UI demonstration only;
+it does not store data or contact the school. Several reference links open
+the reference's coming-soon dialog. Typography is served locally; normal page
+loads and builds do not require Google Fonts access.
+
+All seven main navbar items link to sections on this homepage: Home, About Us,
+Academics, Admissions, Campus Life, Events, and Contact. Fragment URLs support
+direct section links and browser history. The active navbar item follows the
+visible section; mobile selection closes the menu. Admission Enquiry opens the
+existing demo dialog. `npm test` verifies destinations and active-link markup.
+
+## Source structure
+
+```text
+src/
+  app/app.tsx                # Thin application composition
+  components/layout/
+    navigation/              # Shared header and navigation configuration
+    footer/                  # Shared footer and link configuration
+  features/
+    home/
+      components/            # Hero, school information, institution, principal
+      constants/             # Permanent institution facts
+      hooks/                 # Homepage interaction orchestration
+      views/                 # Homepage composition
+    events/
+      components/            # News, event cards, calendar sidebar
+      constants/             # Calendar labels
+      hooks/                 # Calendar state and handlers
+      types/                 # Event and calendar contracts
+    academics/               # Academic programmes and section
+    campus-life/             # Campus information and section
+    contact/                 # School contact section
+    admissions/
+      components/enquiry/    # Admission enquiry dialog
+    noticeboard/
+      components/            # Noticeboard dialog
+      types/                 # Notice contract
+    search/
+      components/            # Search dialog
+      types/                 # Search-result contract
+    page-preview/
+      components/            # Coming-soon dialog
+  hooks/                     # Active-section tracking
+  temp/                      # Demo events, calendar days, notices, search records
+  styles/globals.css         # Tailwind entry and global styles
+  assets/                    # Bundled image imports
+  main.tsx                   # React DOM bootstrap
+public/assets/               # Static images served at /assets/...
+public/fonts/                # Self-hosted typefaces and OFL licenses
+```
+
+Use `@/` for imports from `src/`; Vite and TypeScript share the same alias.
+Keep feature-specific UI, hooks, types, and constants inside the owning feature.
+Only reusable components belong in `components/`, grouped by domain. Add service
+and provider folders when an integration actually needs them. Use kebab-case files,
+typed `FC` components with default exports, and focused files under 500 lines.
+
+## Project guidance
+
+Read the applicable guides under `.agents/` before changing source. This project
+intentionally retains Vite. The guides' Next.js-specific `NextPage`, App Router,
+`Next Link`, and `useRouter` requirements do not apply here. `src/app/` contains
+only application composition; interaction logic stays in features. If routing is
+introduced, provide shared Vite-compatible navigation controls.
+
+The editorial redesign preserves the original hero source, all seven section
+destinations, demo form submissions, required validation, and existing data.
+News and calendar records use static 2024 reference data in `src/temp/`.
+
+## Visual system and browser checks
+
+Plus Jakarta Sans provides bold, expressive typography outside the hero.
+The reusable rounded theme in `src/styles/bubbly-theme.css` defines panel,
+card, field, and pill shapes with subtle shadows. Explicit `.bubbly-theme`
+scopes cover the non-hero sections, navigation, footer, and dialogs.
+Navy, ivory, paper, muted sage, and brass tokens live in
+`src/styles/globals.css`. The hero retains Playfair Display and Plus Jakarta Sans
+and is excluded from the new theme.
+Font definitions are in `src/styles/fonts.css`; licenses are in `public/fonts/`.
+Shared Motion reveals and dialog surfaces live in `components/animations/` and
+`components/ui/overlays/`. Dialogs support focus containment, Escape, and focus
+restoration while each feature retains its own state and submission logic.
+
+Run `npm run build` followed by `npm run test:browser` for local Chromium checks.
+Chrome/Edge is detected on Windows; set `CHROME_PATH` for another installation.
+The checks cover section navigation, responsive overflow, dialog interactions,
+font loading, form validation/submission, and keyboard behavior. Review screenshots
+and results are written to the ignored `.artifacts/redesign/` directory.
+
+Run `npm run test:theme` after building to compare the hero source and every
+computed style against the pre-theme baseline at four viewport widths, and
+verify the shared typography, rounded controls, and responsive overflow.
+
+The audit, references, and visual direction are documented in
+`docs/superpowers/plans/2026-11-15-editorial-redesign.md`.
+
+The About photo stack supports tapping either side and dragging/swiping left or
+right. The outgoing photo lifts away, returns behind the stack, and promotes the
+next photo with spring-based motion. Short or cancelled gestures spring back;
+rapid input is ignored while settling. Previous/next controls, autoplay,
+reduced-motion support, and text-height alignment remain available. Autoplay
+pauses while the stack is hovered or has keyboard focus. Run
+`npm run test:gestures` after building to check real mouse/touch input, cancellation,
+keyboard focus, rapid taps, and preference changes during a gesture.

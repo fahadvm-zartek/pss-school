@@ -1,0 +1,125 @@
+@import "./fonts.css";
+@import "tailwindcss";
+@import "./bubbly-theme.css";
+
+@theme {
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --color-school-navy: #0f2b5c;
+  --color-school-ink: #192c37;
+  --color-school-paper: #fffdf8;
+  --color-school-ivory: #f5f2ea;
+  --color-school-sage: #e6ebe4;
+  --color-school-muted: #58666a;
+  --color-school-brass: #8b642e;
+  --color-school-gold: #dcc08e;
+  --color-school-line: #d7dbd3;
+}
+
+@utility school-container {
+  @apply mx-auto w-full max-w-7xl px-6 lg:px-10;
+}
+
+@utility school-eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.18em];
+}
+
+@utility school-section-label {
+  @apply flex items-center gap-3 before:h-px before:w-7 before:shrink-0 before:bg-current before:content-[''];
+}
+
+@utility school-copy {
+  @apply text-base leading-relaxed text-school-muted md:text-lg;
+}
+
+@utility school-link {
+  @apply inline-flex items-center gap-3 border-b border-current pb-1 text-sm font-semibold transition-colors hover:text-school-brass;
+}
+
+@utility school-button {
+  @apply inline-flex min-h-12 items-center justify-center gap-3 border border-school-navy bg-school-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-school-ink;
+}
+
+@utility school-button-light {
+  @apply inline-flex min-h-12 items-center justify-center gap-3 border border-school-paper bg-school-paper px-6 py-3 text-sm font-semibold text-school-navy transition-colors hover:bg-school-ivory;
+}
+
+@layer base {
+  :root {
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-handwriting: 'Caveat', cursive;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+    background-color: #f8fafc;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-school-brass);
+    outline-offset: 4px;
+  }
+
+  button:not(:disabled), summary {
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* Animate the arrow independently so button text stays steady. */
+:is(button, a, [role="button"]) :is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left) {
+  translate: none;
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:is(button, a, [role="button"]):is(:hover, :focus-visible):not(:disabled) :is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left) {
+  transform: translate(var(--arrow-x, 3px), var(--arrow-y, 0px)) scale(1.25);
+}
+
+:is(button, a, [role="button"]):active:not(:disabled) :is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left) {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(button, a, [role="button"]) :is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left) {
+    translate: none !important;
+    transition: none;
+    transform: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-handwriting {
+  font-family: 'Caveat', cursive;
+}
+
+/* Custom ribbon pennant notch */
+.ribbon-notch {
+  clip-path: polygon(0% 0%, 100% 0%, 100% calc(100% - 20px), 50% 100%, 0% calc(100% - 20px));
+}
+
+/* Follow the icon direction, including previous/next controls. */
+:is(button, a, [role="button"]) .lucide-arrow-up-right { --arrow-y: -3px; }
+:is(button, a, [role="button"]) :is(.lucide-arrow-left, .lucide-chevron-left) { --arrow-x: -3px; }
