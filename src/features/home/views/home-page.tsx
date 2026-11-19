@@ -10,7 +10,6 @@ import CampusLifeSection from '@/features/campus-life/components/campus-life-sec
 import ContactSection from '@/features/contact/components/contact-section';
 import AboutSection from '@/features/home/components/about-section';
 import Hero from '@/features/home/components/hero';
-import InstitutionSection from '@/features/home/components/institution';
 import PrincipalMessageSection from '@/features/home/components/principal-message-section';
 import NewsEventsSection from '@/features/events/components/news-events';
 import AdmissionModal from '@/features/admissions/components/enquiry/admission-modal';
@@ -52,7 +51,6 @@ const HomePage: FC = () => {
       <main id="main-content" className="flex-1">
         {/* Hero Section */}
         <Hero
-          onExploreFeature={(feature) => handleNavigate(feature)}
           onScrollToAbout={handleScrollToAbout}
           onOpenAdmission={() => setAdmissionModalOpen(true)}
         />
@@ -60,11 +58,6 @@ const HomePage: FC = () => {
         {/* About Section */}
         <AboutSection
           onKnowMore={() => handleNavigate('Our Institution')}
-        />
-
-        {/* Institution Section (Building + Stats) */}
-        <InstitutionSection
-          onViewCertifications={() => handleNavigate('CBSE Certifications & Registration')}
         />
 
         <AcademicsSection />

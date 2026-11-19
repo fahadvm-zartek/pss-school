@@ -2,6 +2,7 @@ import { useState, type FC } from 'react';
 import { ArrowUpRight, GraduationCap, UserRound } from 'lucide-react';
 import AnimatedSection from '@/components/animations/animated-section';
 import SectionAction from '@/components/ui/sections/section-action';
+import principalPortrait from '@/assets/images/image.png';
 
 interface PrincipalMessageSectionProps { onExploreSchool?: () => void }
 
@@ -9,12 +10,12 @@ const PrincipalMessageSection: FC<PrincipalMessageSectionProps> = ({ onExploreSc
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <section id="principal-message" aria-labelledby="principal-heading" className="bubbly-theme school-surface bg-school-ivory pb-12 pt-8 font-body text-school-ink sm:pb-16 sm:pt-10">
+    <section id="principal-message" aria-labelledby="principal-heading" className="bubbly-theme school-surface bg-white pb-12 pt-8 font-body text-school-ink sm:pb-16 sm:pt-10">
       <AnimatedSection className="school-container">
         <h2 id="principal-heading" className="school-eyebrow school-section-label mb-7 text-school-brass">From the principal's desk</h2>
           <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
-            <figure className="school-photo overflow-hidden bg-school-sage shadow-school-card md:self-center">
-              <img src="/assets/images/principal.jpg" alt="Mrs. Diana Jacob in her office at PSS Public School" loading="lazy" width="892" height="446" className="aspect-[4/3] w-full object-cover object-[65%_center] md:aspect-[3/2]" />
+            <figure className="mx-auto w-full max-w-lg overflow-hidden rounded-xl shadow-school-card md:self-center">
+              <img src={principalPortrait} alt="Mrs. Diana Jacob, Principal of PSS Public School" loading="lazy" width="826" height="615" className="block h-auto w-full" />
             </figure>
             <div className="flex flex-col items-start justify-center py-1">
               <span className="school-eyebrow mb-4 rounded-full bg-school-brass/10 px-3 py-2 text-school-brass">A message to our community</span>

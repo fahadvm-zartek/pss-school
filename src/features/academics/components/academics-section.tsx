@@ -3,7 +3,7 @@ import AnimatedSection from '@/components/animations/animated-section';
 import { academicPrograms } from '../constants/academic-programs';
 
 const AcademicsSection: FC = () => (
-  <section id="academics-section" aria-labelledby="academics-heading" className="bubbly-theme school-surface bg-school-paper pb-10 pt-16 font-body text-school-ink sm:pt-20">
+  <section id="academics-section" aria-labelledby="academics-heading" className="bubbly-theme school-surface bg-school-ivory py-12 font-body text-school-ink sm:py-16">
     <AnimatedSection className="school-container grid gap-8 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-4">
         <p className="school-eyebrow school-section-label mb-4 text-school-brass">The learning journey</p>

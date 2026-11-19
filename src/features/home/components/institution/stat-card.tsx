@@ -44,7 +44,7 @@ const StatCard: FC<StatCardProps> = ({ endValue, suffix = '', label, sublabel, i
 
   return (
   <div ref={ref} className="flex min-w-0 flex-col border-school-line px-4 odd:border-r sm:px-6 sm:not-last:border-r sm:odd:border-r-0 sm:odd:not-last:border-r lg:px-10">
-    <dt className="mt-3 text-[10px] font-medium leading-relaxed tracking-wide text-school-muted sm:text-xs">{label}</dt>
+    <dt className="mt-2 text-[10px] font-medium leading-relaxed tracking-wide text-school-muted sm:text-xs">{label}</dt>
     <dd aria-label={`${endValue}${suffix}`} className="-order-1 font-editorial text-2xl leading-none tracking-tight text-school-brass tabular-nums sm:text-3xl lg:text-4xl"><span aria-hidden="true">{value}{suffix}</span></dd>
     <dd className="mt-1 text-xs font-semibold leading-relaxed text-school-ink">{sublabel}</dd>
   </div>

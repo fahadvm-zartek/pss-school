@@ -2,59 +2,16 @@ import type { FC } from 'react';
 import { ArrowRight, GraduationCap, Award, BookOpen, Sparkles } from 'lucide-react';
 
 interface HeroProps {
-  onExploreFeature: (featureName: string) => void;
   onScrollToAbout: () => void;
   onOpenAdmission?: () => void;
 }
 
 const Hero: FC<HeroProps> = ({
-  onExploreFeature,
   onScrollToAbout,
   onOpenAdmission,
 }) => {
-  const cards = [
-    {
-      id: 'academic',
-      title: 'ACADEMIC EXCELLENCE',
-      description: 'CBSE curriculum with a strong focus on knowledge, analytical thinking and intellectual excellence.',
-      icon: (
-        <svg className="w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-[#d97706]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-        </svg>
-      ),
-    },
-    {
-      id: 'campus',
-      title: 'OUR CAMPUS',
-      description: 'A safe, serene green campus with modern laboratories, digital smart boards and sports grounds.',
-      icon: (
-        <svg className="w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-[#d97706]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 22h16"/>
-          <path d="M18 22V8l-6-4-6 4v14"/>
-          <path d="M12 4v4"/>
-          <path d="M10 12h4"/>
-          <path d="M10 16h4"/>
-        </svg>
-      ),
-    },
-    {
-      id: 'growth',
-      title: 'ALL-ROUND DEVELOPMENT',
-      description: 'Nurturing arts, athletic prowess, leadership, public speaking and moral life skills for life.',
-      icon: (
-        <svg className="w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-[#d97706]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-        </svg>
-      ),
-    },
-  ];
-
   return (
-    <section id="home-section" className="relative w-full overflow-hidden bg-[#f4f7fb] flex flex-col pt-16 sm:pt-20">
+    <section id="home-section" className="relative w-full overflow-hidden bg-[#f4f7fb] flex min-h-svh flex-col pt-16 sm:pt-20">
       {/* Background Campus Photo & Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -69,11 +26,11 @@ const Hero: FC<HeroProps> = ({
       </div>
 
       {/* Hero Content Area - Enhanced Spacing & Scale */}
-      <div className="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 lg:pt-8 pb-6 flex-1 flex flex-col justify-center min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)]">
+      <div className="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 lg:pt-8 pb-6 flex-1 flex flex-col justify-center [@media(max-height:500px)]:py-2">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Column: Sizable Typography & Slogan */}
-          <div className="lg:col-span-8 space-y-4 sm:space-y-5 lg:space-y-6 max-w-3xl">
+          <div className="lg:col-span-8 space-y-4 sm:space-y-5 lg:space-y-6 max-w-3xl [@media(max-height:700px)]:space-y-3 [@media(max-height:500px)]:space-y-2">
             {/* Eyebrow Label */}
             <div className="inline-flex items-center gap-2">
               <span className="school-section-label text-xs sm:text-sm font-extrabold tracking-[0.24em] uppercase text-[#b45309]">
@@ -82,8 +39,8 @@ const Hero: FC<HeroProps> = ({
             </div>
 
             {/* Main Headline - Fluid scaling for all viewports */}
-            <h1 className="font-serif font-black text-3xl xs:text-4xl sm:text-6xl lg:text-[68px] xl:text-[76px] text-[#0f2b5c] leading-[1.05] tracking-tight drop-shadow-xs">
-              PSS PUBLIC <br />
+            <h1 className="font-serif font-black text-3xl xs:text-4xl sm:text-6xl lg:text-[68px] xl:text-[76px] text-[#0f2b5c] leading-[1.05] tracking-tight drop-shadow-xs [@media(max-height:500px)]:text-3xl">
+              PSS PUBLIC <br className="[@media(min-width:480px)_and_(max-height:500px)]:hidden" />
               SCHOOL
             </h1>
 
@@ -101,17 +58,17 @@ const Hero: FC<HeroProps> = ({
             </div>
 
             {/* Extended Educational Philosophy Paragraph */}
-            <div className="pl-0 sm:pl-6 lg:pl-11 max-w-2xl pt-1">
+            <div className="pl-0 sm:pl-6 lg:pl-11 max-w-2xl pt-1 [@media(max-height:700px)]:hidden">
               <p className="text-xs sm:text-sm lg:text-base text-slate-600 leading-relaxed font-semibold">
                 At PSS Public School, we believe education is more than academic success. It is about nurturing curiosity, building character and empowering every child to discover their potential. Through a balanced blend of knowledge, values, creativity and real-world experiences, we prepare our students to face the future with confidence.
               </p>
             </div>
 
             {/* Interactive Call-To-Action Pathway Buttons */}
-            <div className="pl-0 sm:pl-6 lg:pl-11 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+            <div className="pl-0 sm:pl-6 lg:pl-11 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 [@media(min-width:480px)_and_(max-height:500px)]:flex-row">
               <button
                 onClick={onScrollToAbout}
-                className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 bg-[#0f2b5c] hover:bg-[#071a38] text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase rounded-xl shadow-md hover:shadow-xl transition-all duration-300 group hover:-translate-y-0.5 cursor-pointer w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 [@media(max-height:500px)]:px-3 [@media(max-height:500px)]:py-2 bg-[#0f2b5c] hover:bg-[#071a38] text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase rounded-xl shadow-md hover:shadow-xl transition-all duration-300 group hover:-translate-y-0.5 cursor-pointer w-full sm:w-auto"
               >
                 <span>Know More About PSS</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
@@ -120,7 +77,7 @@ const Hero: FC<HeroProps> = ({
               {onOpenAdmission && (
                 <button
                   onClick={onOpenAdmission}
-                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 bg-white hover:bg-blue-50/60 text-[#0f2b5c] border-2 border-blue-900/20 hover:border-blue-600 text-xs sm:text-sm font-extrabold tracking-wider uppercase rounded-xl shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 cursor-pointer w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 [@media(max-height:500px)]:px-3 [@media(max-height:500px)]:py-2 bg-white hover:bg-blue-50/60 text-[#0f2b5c] border-2 border-blue-900/20 hover:border-blue-600 text-xs sm:text-sm font-extrabold tracking-wider uppercase rounded-xl shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 cursor-pointer w-full sm:w-auto"
                 >
                   <span>Admission Enquiry</span>
                 </button>
@@ -128,7 +85,7 @@ const Hero: FC<HeroProps> = ({
             </div>
 
             {/* Mobile / Tablet Core Pillars Ribbon Strip (Navy & Gold Heraldic Ribbon) */}
-            <div className="lg:hidden pl-0 sm:pl-6 pt-2 max-w-2xl">
+            <div className="lg:hidden pl-0 sm:pl-6 pt-2 max-w-2xl [@media(max-height:880px)]:hidden">
               <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#061d3f] via-[#0d3b75] to-[#061d3f] p-3 sm:p-3.5 border-2 border-amber-400/50 shadow-[0_10px_28px_rgba(11,37,69,0.25)] select-none">
                 <div className="flex items-center justify-between pb-1.5 border-b border-amber-400/25 mb-2">
                   <div className="flex items-center gap-1.5">
@@ -157,7 +114,7 @@ const Hero: FC<HeroProps> = ({
             </div>
 
             {/* Mobile / Tablet 4-Card Academic Accolade Grid (Visible on screens < 1024px) */}
-            <div className="lg:hidden pl-0 sm:pl-6 pt-1 grid grid-cols-2 gap-2.5 sm:gap-3 max-w-2xl">
+            <div className="lg:hidden pl-0 sm:pl-6 pt-1 grid [@media(max-height:880px)]:hidden grid-cols-2 gap-2.5 sm:gap-3 max-w-2xl">
               <div className="bg-white/95 backdrop-blur-md p-3 sm:p-3.5 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-2.5 sm:gap-3">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-blue-50 text-[#0f2b5c] flex items-center justify-center font-bold shrink-0">
                   <GraduationCap className="w-4 h-4 text-[#0f2b5c]" />
@@ -201,7 +158,7 @@ const Hero: FC<HeroProps> = ({
           </div>
 
           {/* Right Column: Visual Accolade Cards Filling Space Alongside Hanging Banner */}
-          <div className="hidden lg:flex lg:col-span-4 flex-col items-end space-y-4 pt-16 lg:pt-24 pr-24 xl:pr-32">
+          <div className="hidden lg:flex lg:col-span-4 flex-col items-end space-y-4 pt-16 lg:pt-24 [@media(max-height:700px)]:pt-0 [@media(max-height:500px)]:hidden pr-24 xl:pr-32">
             <div className="bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-[0_12px_36px_rgba(11,37,69,0.12)] border border-slate-100 max-w-xs transition-transform hover:-translate-y-1 select-none">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0f2b5c] flex items-center justify-center font-bold">
@@ -231,31 +188,6 @@ const Hero: FC<HeroProps> = ({
         </div>
       </div>
 
-      {/* Bottom: Floating 3 Feature Cards & Scroll to Explore */}
-      <div className="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pb-3 sm:pb-5 pt-2 sm:pt-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-4 lg:gap-6">
-          {cards.map((card) => (
-            <div
-              key={card.id}
-              onClick={() => onExploreFeature(card.title)}
-              className="group bg-white/95 backdrop-blur-md p-3 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl shadow-[0_4px_16px_-2px_rgba(11,37,69,0.1),0_2px_8px_rgba(0,0,0,0.05)] sm:shadow-[0_10px_30px_-5px_rgba(11,37,69,0.14),0_6px_16px_rgba(0,0,0,0.08)] border border-white/80 hover:border-amber-300 hover:shadow-[0_20px_40px_-5px_rgba(11,37,69,0.22),0_10px_20px_rgba(0,0,0,0.1)] transition-all duration-300 cursor-pointer flex items-center gap-3 sm:gap-4 lg:gap-5 hover:-translate-y-1 sm:hover:-translate-y-1.5"
-            >
-              <div className="w-10 h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-lg sm:rounded-xl bg-amber-50/80 border border-amber-200/60 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-amber-100/90 transition-all shadow-xs">
-                {card.icon}
-              </div>
-              <div className="space-y-0.5 sm:space-y-1 min-w-0">
-                <h3 className="text-xs sm:text-sm lg:text-base font-bold tracking-wide uppercase text-slate-900 group-hover:text-[#0f2b5c] transition-colors truncate">
-                  {card.title}
-                </h3>
-                <p className="text-[11px] sm:text-xs lg:text-[13px] text-slate-600 leading-snug sm:leading-relaxed font-normal line-clamp-2">
-                  {card.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-      </div>
     </section>
   );
 };

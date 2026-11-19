@@ -9,12 +9,12 @@ await withBrowser(async ({ evaluate, click, send, viewport, navigate, waitFor, d
   await waitFor(() => evaluate('[...document.querySelectorAll(\'[aria-roledescription="carousel"] img\')].every(image=>image.complete&&image.naturalWidth>0)'));
   const first = await caption();
   await click('button[aria-label="Previous school photo"]');
-  await waitFor(async () => (await caption()).includes('3 / 3'));
+  await waitFor(async () => (await caption()).includes('6 / 6'));
   await settled();
   await click('button[aria-label="Next school photo"]');
   await waitFor(async () => (await caption()) === first);
   await settled();
-  for (const title of ['A place to learn', 'From the principal’s office', 'Our campus']) {
+  for (const title of ['A place to learn', 'From the principal’s office', 'Our founder', 'School management', 'Our principal', 'Our campus']) {
     await click('button[aria-label="Next school photo"]');
     await waitFor(async () => (await caption()).includes(title));
     await settled();
@@ -32,7 +32,7 @@ await withBrowser(async ({ evaluate, click, send, viewport, navigate, waitFor, d
   await waitFor(async () => (await caption()) === first);
   await settled();
   await click('button[aria-label="Next school photo"]');
-  await waitFor(async () => (await caption()).includes('2 / 3'));
+  await waitFor(async () => (await caption()).includes('2 / 6'));
   await settled();
   const beforeResume = await caption();
   await evaluate('document.activeElement.blur()');

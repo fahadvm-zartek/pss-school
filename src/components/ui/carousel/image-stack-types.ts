@@ -4,5 +4,6 @@ export interface ImageStackItem {
   label: string;
   width: number;
   height: number;
+  fit?: 'contain';
   positionClass?: string;
 }

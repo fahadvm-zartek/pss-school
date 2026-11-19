@@ -32,6 +32,7 @@ await withBrowser(async ({ evaluate, click, key, screenshot, viewport, navigate,
     console.log('PASS: seven destinations, active states, offsets, mobile closing, no overflow at ' + width + 'px.');
   }
   await viewport(1440);
+  assert(await evaluate('!!document.querySelector("#about-section dl#institution-section")'));
   for (const id of ['institution-section', 'principal-message']) {
     await evaluate('document.getElementById(' + JSON.stringify(id) + ').scrollIntoView({behavior:"instant"})');
     await screenshot(folder + '1440-' + id + '.png');

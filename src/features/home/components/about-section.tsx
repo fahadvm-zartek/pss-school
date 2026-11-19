@@ -3,13 +3,15 @@ import AnimatedSection from '@/components/animations/animated-section';
 import SectionAction from '@/components/ui/sections/section-action';
 import ImageCardStack from '@/components/ui/carousel/image-card-stack';
 import { aboutImages } from '../constants/about-images';
+import { institutionStats } from '../constants/institution-stats';
+import StatCard from './institution/stat-card';
 
 interface AboutSectionProps { onKnowMore: () => void }
 
 const AboutSection: FC<AboutSectionProps> = ({ onKnowMore }) => (
   <section id="about-section" aria-labelledby="about-heading" className="bubbly-theme school-surface bg-school-paper font-body text-school-ink">
-    <AnimatedSection className="school-container py-20 sm:py-28">
-      <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-school-line pb-5">
+    <AnimatedSection className="school-container pb-6 pt-12 sm:pt-16">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-school-line pb-4">
         <p className="school-eyebrow school-section-label text-school-brass">Welcome to PSS</p>
         <p className="text-xs tracking-widest text-school-muted">VAYALAR, KERALA · EST. 1985</p>
       </div>
@@ -27,6 +29,9 @@ const AboutSection: FC<AboutSectionProps> = ({ onKnowMore }) => (
           <ImageCardStack items={aboutImages} className="aspect-[4/3] w-full lg:absolute lg:inset-0 lg:h-full lg:aspect-auto" />
         </div>
       </div>
+      <dl id="institution-section" className="mt-8 grid grid-cols-2 gap-y-6 border-t border-school-line pt-6 sm:mt-10 sm:grid-cols-4 sm:pt-8">
+        {institutionStats.map((stat) => <StatCard key={stat.label} {...stat} isVisible />)}
+      </dl>
     </AnimatedSection>
   </section>
 );
