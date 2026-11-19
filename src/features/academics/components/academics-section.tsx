@@ -1,9 +1,10 @@
 import type { FC } from 'react';
 import AnimatedSection from '@/components/animations/animated-section';
 import { academicPrograms } from '../constants/academic-programs';
+import learningPattern from './learning-pattern.svg';
 
 const AcademicsSection: FC = () => (
-  <section id="academics-section" aria-labelledby="academics-heading" className="bubbly-theme school-surface bg-school-ivory py-12 font-body text-school-ink sm:py-16">
+  <section id="academics-section" aria-labelledby="academics-heading" className="bubbly-theme school-surface bg-school-ivory bg-left-bottom bg-repeat-y py-12 font-body text-school-ink sm:py-16" style={{ backgroundImage: `url("${learningPattern}")` }}>
     <AnimatedSection className="school-container grid gap-8 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-4">
         <p className="school-eyebrow school-section-label mb-4 text-school-brass">The learning journey</p>

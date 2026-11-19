@@ -3,9 +3,10 @@ import AnimatedSection from '@/components/animations/animated-section';
 import AppLink from '@/components/ui/navigation/app-link';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { schoolContact } from '@/constants/school-contact';
+import contactPattern from './contact-pattern.svg';
 
 const ContactSection: FC = () => (
-  <section id="contact-section" aria-labelledby="contact-heading" className="bubbly-theme school-surface bg-school-sage py-20 font-body text-school-ink sm:py-24">
+  <section id="contact-section" aria-labelledby="contact-heading" className="bubbly-theme school-surface bg-school-ivory bg-size-[min(100%,40rem)_auto] bg-bottom-left bg-no-repeat py-20 font-body text-school-ink sm:py-24" style={{ backgroundImage: `url("${contactPattern}")` }}>
     <AnimatedSection className="school-container grid gap-10 lg:grid-cols-12 lg:gap-20">
       <div className="lg:col-span-5">
         <p className="school-eyebrow school-section-label mb-6 text-school-muted">The door is open</p>

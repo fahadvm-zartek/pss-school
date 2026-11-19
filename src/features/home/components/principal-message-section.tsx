@@ -1,5 +1,5 @@
 import { useState, type FC } from 'react';
-import { ArrowUpRight, GraduationCap, UserRound } from 'lucide-react';
+import { ArrowUpRight, GraduationCap, Quote, UserRound } from 'lucide-react';
 import AnimatedSection from '@/components/animations/animated-section';
 import SectionAction from '@/components/ui/sections/section-action';
 import principalPortrait from '@/assets/images/image.png';
@@ -20,7 +20,10 @@ const PrincipalMessageSection: FC<PrincipalMessageSectionProps> = ({ onExploreSc
             <div className="flex flex-col items-start justify-center py-1">
               <span className="school-eyebrow mb-4 rounded-full bg-school-brass/10 px-3 py-2 text-school-brass">A message to our community</span>
               <h3 className="max-w-lg font-editorial text-4xl font-normal leading-tight tracking-tight text-school-navy lg:text-5xl">Growing together,<br />with purpose.</h3>
-              <blockquote className="school-copy mb-6 mt-5 max-w-lg">“Education is a three way dynamic, involving the students, their families and the school working in unison.”</blockquote>
+              <blockquote className="school-copy mb-6 mt-5 flex max-w-lg items-start gap-3 rounded-r-2xl border-l-2 border-school-gold bg-school-ivory/65 px-4 py-4 sm:gap-4 sm:px-5">
+                <Quote className="mt-1 size-5 shrink-0 text-school-brass" aria-hidden="true" />
+                <p>“Education is a three way dynamic, involving the students, their families and the school working in unison.”</p>
+              </blockquote>
               <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-school-muted">
                 <p className="inline-flex items-center gap-2"><UserRound className="h-3.5 w-3.5" aria-hidden="true" />Mrs. Diana Jacob</p>
                 <p className="inline-flex items-center gap-2"><GraduationCap className="h-4 w-4" aria-hidden="true" />Principal, PSS Public School</p>

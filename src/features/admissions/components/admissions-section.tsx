@@ -4,12 +4,17 @@ import SectionAction from '@/components/ui/sections/section-action';
 import AppLink from '@/components/ui/navigation/app-link';
 import { schoolContact } from '@/constants/school-contact';
 import { admissionSteps } from '../constants/admission-steps';
+import './admissions-background.css';
+import admissionsArtwork from './admissions-decoration.svg';
 
 interface AdmissionsSectionProps { onOpenEnquiry: () => void }
 
 const AdmissionsSection: FC<AdmissionsSectionProps> = ({ onOpenEnquiry }) => (
-  <section id="admissions-section" aria-labelledby="admissions-heading" className="bubbly-theme school-surface bg-school-navy py-20 font-body text-white sm:py-24">
-    <AnimatedSection className="school-container">
+  <section id="admissions-section" aria-labelledby="admissions-heading" className="admissions-background bubbly-theme school-surface py-20 font-body text-white sm:py-24">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+      <img src={admissionsArtwork} alt="" className="absolute right-0 top-0 h-72 w-auto max-w-none md:h-full md:w-full md:object-cover" />
+    </div>
+    <AnimatedSection className="school-container relative">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
         <div className="lg:col-span-7">
           <p className="school-eyebrow school-section-label mb-6 text-school-gold">Your next chapter</p>

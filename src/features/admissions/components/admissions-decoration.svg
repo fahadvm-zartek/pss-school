@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="680" viewBox="0 0 1440 680">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0h24" fill="none" stroke="#8ab8f1" stroke-opacity=".16"/>
+    </pattern>
+  </defs>
+  <path d="M850 0h590v334L850 135ZM0 413l547 267H0Z" fill="url(#grid)"/>
+  <g fill="none" stroke="#9ac4ff" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(1050 32) rotate(11)" stroke-opacity=".33" stroke-width="2.5">
+      <path d="M0 32c47-16 87-8 124 21 37-29 77-37 124-21v128c-47-16-87-8-124 21-37-29-77-37-124-21ZM124 53v128"/>
+      <path d="M-10 48v125c52-16 96-7 134 20 38-27 82-36 134-20V48"/>
+      <path d="M24 59c27-5 53 1 77 16m-77 8c27-5 53 1 77 16m-77 8c27-5 53 1 77 16m46-48c24-15 50-21 77-16m-77 40c24-15 50-21 77-16m-77 40c24-15 50-21 77-16" stroke-opacity=".23"/>
+    </g>
+    <g transform="translate(107 533) rotate(-21)" stroke-opacity=".3" stroke-width="2">
+      <path d="M0 0h156a9 9 0 0 1 9 9v8a9 9 0 0 1-9 9H0l-24-13ZM0 0v26m139-26v26M12 13h116m-147-3v6"/>
+    </g>
+    <path d="M344 554h73l-73-68Zm13-13v-24l25 24Zm-11 28h103" stroke-opacity=".23" stroke-width="2"/>
+    <g transform="translate(607 65) rotate(-12)" stroke-opacity=".62" stroke-width="3">
+      <path d="m0 23 57-23 57 23-57 23Zm20 8v22c23 16 51 16 74 0V31m20-8v31m-4 0h8"/>
+    </g>
+    <g transform="translate(1204 531)" stroke-opacity=".4" stroke-width="2.5">
+      <ellipse rx="57" ry="21"/>
+      <ellipse rx="57" ry="21" transform="rotate(60)"/>
+      <ellipse rx="57" ry="21" transform="rotate(-60)"/>
+      <circle r="4" fill="#dcc08e" stroke="none"/>
+    </g>
+    <path d="M963 86v22m-11-11h22m351 204v20m-10-10h20M259 577v18m-9-9h18" stroke="#dcc08e" stroke-opacity=".32" stroke-width="2"/>
+  </g>
+</svg>

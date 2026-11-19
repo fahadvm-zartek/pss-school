@@ -1,0 +1,10 @@
+.admissions-background {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-school-navy);
+  background-image:
+    radial-gradient(ellipse at 94% 8%, rgb(59 109 182 / 38%), transparent 55%),
+    radial-gradient(ellipse at 12% 110%, rgb(34 77 145 / 54%), transparent 62%),
+    linear-gradient(138deg, #081834 8%, #102c58 58%, #091c3c 100%);
+}
+
