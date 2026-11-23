@@ -9,6 +9,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+    build: {
+      rolldownOptions: {
+        input: [path.resolve(__dirname, 'index.html'), path.resolve(__dirname, 'gallery/index.html')],
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, 'src'),

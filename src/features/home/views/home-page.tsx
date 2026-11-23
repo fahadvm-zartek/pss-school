@@ -8,6 +8,7 @@ import AcademicsSection from '@/features/academics/components/academics-section'
 import AdmissionsSection from '@/features/admissions/components/admissions-section';
 import CampusLifeSection from '@/features/campus-life/components/campus-life-section';
 import ContactSection from '@/features/contact/components/contact-section';
+import GallerySection from '@/features/gallery/components/gallery-section';
 import AboutSection from '@/features/home/components/about-section';
 import Hero from '@/features/home/components/hero';
 import PrincipalMessageSection from '@/features/home/components/principal-message-section';
@@ -78,6 +79,7 @@ const HomePage: FC = () => {
         />
 
         <ContactSection />
+        <GallerySection />
       </main>
 
       {/* Footer */}

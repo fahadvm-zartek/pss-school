@@ -24,7 +24,15 @@ const Footer: FC<FooterProps> = ({ onNavigate }) => (
         </div>
         <div className="grid grid-cols-2 gap-8 lg:col-span-4">
           <div><h2 className="school-eyebrow mb-5 text-school-gold">Discover</h2><ul className="space-y-3">{quickLinks.map((link) => <li key={link}><button type="button" onClick={() => onNavigate(link)} className="text-sm text-white/75 hover:text-white hover:underline">{link}</button></li>)}</ul></div>
-          <div><h2 className="school-eyebrow mb-5 text-school-gold">Useful links</h2><ul className="space-y-3">{resourceLinks.map((link) => <li key={link}><button type="button" onClick={() => onNavigate(link)} className="text-sm text-white/75 hover:text-white hover:underline">{link}</button></li>)}</ul></div>
+          <div><h2 className="school-eyebrow mb-5 text-school-gold">Useful links</h2><ul className="space-y-3">{resourceLinks.map((link) => (
+            <li key={link}>
+              {link === 'Gallery' ? (
+                <AppLink href="/gallery/" className="text-sm text-white/75 hover:text-white hover:underline">{link}</AppLink>
+              ) : (
+                <button type="button" onClick={() => onNavigate(link)} className="text-sm text-white/75 hover:text-white hover:underline">{link}</button>
+              )}
+            </li>
+          ))}</ul></div>
         </div>
         <div className="lg:col-span-3">
           <h2 className="school-eyebrow mb-5 text-school-gold">The school office</h2>
