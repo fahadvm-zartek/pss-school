@@ -5,7 +5,14 @@ import principalPhoto from '@/assets/images/pricipal.png';
 
 export const aboutImages: readonly ImageStackItem[] = [
   { src: founderPhoto, alt: 'Portrait of the PSS founder', label: 'Our founder', width: 547, height: 738, fit: 'contain' },
-  { src: '/assets/images/school-building.jpg', alt: 'The PSS school building in Cherthala', label: 'A place to learn', width: 767, height: 1024 },
+  {
+    src: '/assets/images/hero_banner_skyview_mob.jpg.jpeg',
+    desktopSrc: '/assets/images/hero_banner_skyview_pc.jpg.jpeg',
+    alt: 'Aerial view of the PSS Public School campus',
+    label: 'A place to learn',
+    width: 1536,
+    height: 2720,
+  },
   { src: managementPhoto, alt: 'Portrait representing the PSS management', label: 'School management', width: 585, height: 736, fit: 'contain' },
   { src: principalPhoto, alt: 'Portrait of Mrs. Diana Jacob, Principal of PSS Public School', label: 'Our principal', width: 643, height: 901, fit: 'contain' },
 ];

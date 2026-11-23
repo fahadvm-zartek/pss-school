@@ -112,7 +112,10 @@ const ShufflePhotoCard: FC<ShufflePhotoCardProps> = ({ item, index, depth, depar
         event.preventDefault(); onShuffle(event.key === 'ArrowLeft' ? -1 : 1);
       }}
       className={'absolute inset-3 origin-bottom touch-pan-y select-none rounded-school-card border border-school-line bg-school-paper p-1 shadow-school-card sm:inset-4 ' + (top && !busy ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none')}>
-      <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" draggable={false} className={`h-full w-full rounded-3xl ${item.fit === 'contain' ? 'object-contain' : 'object-cover'} ${item.positionClass ?? ''}`} />
+      <picture className="block h-full w-full">
+        {item.desktopSrc && <source media="(min-width: 1024px)" srcSet={item.desktopSrc} />}
+        <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" draggable={false} className={`h-full w-full rounded-3xl ${item.fit === 'contain' ? 'object-contain' : 'object-cover'} ${item.positionClass ?? ''}`} />
+      </picture>
     </motion.figure>
   );
 };

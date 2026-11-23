@@ -26,7 +26,7 @@ const AboutSection: FC<AboutSectionProps> = ({ onKnowMore }) => (
           <SectionAction onClick={onKnowMore} className="mt-2 self-start">The PSS story</SectionAction>
         </div>
         <div className="relative lg:col-span-5 lg:col-start-8">
-          <ImageCardStack items={aboutImages} className="aspect-[4/3] w-full lg:absolute lg:inset-0 lg:h-full lg:aspect-auto" />
+          <ImageCardStack items={aboutImages} className="mx-auto aspect-[1536/2720] w-full max-w-md lg:absolute lg:inset-0 lg:h-full lg:max-w-none lg:aspect-auto" />
         </div>
       </div>
       <dl id="institution-section" className="mt-8 grid grid-cols-2 gap-y-6 border-t border-school-line pt-6 sm:mt-10 sm:grid-cols-4 sm:pt-8">
