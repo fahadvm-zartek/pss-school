@@ -14,12 +14,15 @@ const Hero: FC<HeroProps> = ({
     <section id="home-section" className="relative w-full overflow-hidden bg-[#f4f7fb] flex min-h-svh flex-col pt-16 sm:pt-20">
       {/* Background Campus Photo & Overlay */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src="/assets/images/hero_section_banner_skyview.png" 
-          alt="PSS Public School Campus Aerial" 
-          className="w-full h-full object-cover object-center"
-          referrerPolicy="no-referrer"
-        />
+        <picture>
+          <source media="(min-width: 1024px)" srcSet="/assets/images/hero_banner_skyview_pc.jpg.jpeg" />
+          <img
+            src="/assets/images/hero_banner_skyview_mob.jpg.jpeg"
+            alt="PSS Public School Campus Aerial"
+            className="w-full h-full object-cover object-center"
+            referrerPolicy="no-referrer"
+          />
+        </picture>
         {/* Soft white gradient overlay on left for typography readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 via-[45%] to-transparent sm:via-white/75 sm:via-[40%] sm:to-[70%] lg:via-[35%] lg:to-[65%] pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-t from-white/40 via-transparent to-transparent pointer-events-none" />
