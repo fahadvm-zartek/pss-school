@@ -15,7 +15,7 @@ const Hero: FC<HeroProps> = ({
       {/* Background Campus Photo & Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="/assets/images/school-hero.jpg" 
+          src="/assets/images/hero_section_banner_skyview.png" 
           alt="PSS Public School Campus Aerial" 
           className="w-full h-full object-cover object-center"
           referrerPolicy="no-referrer"
