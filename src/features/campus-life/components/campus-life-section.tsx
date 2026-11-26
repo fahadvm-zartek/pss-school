@@ -13,15 +13,14 @@ const CampusLifeSection: FC = () => (
         <p className="school-copy max-w-md md:justify-self-end">The school day is made of more than lessons. It is the discoveries, friendships, and small moments that help a young person find their place.</p>
       </div>
       <figure>
-        <picture>
-          <source media="(min-width: 1024px)" srcSet="/assets/images/hero_banner_skyview_pc.jpg.jpeg" />
+        <div className="image-zoom school-photo overflow-hidden shadow-school-card">
           <img
-            src="/assets/images/hero_banner_skyview_mob.jpg.jpeg"
-            alt="Aerial view of the PSS Public School campus"
+            src="/assets/images/hero-campus-courtyard.jpg"
+            alt="PSS Public School courtyard and playground"
             loading="lazy"
-            className="school-photo aspect-[1536/2720] w-full object-cover shadow-school-card lg:aspect-[16/7]"
+            className="aspect-video w-full object-cover lg:aspect-[16/7]"
           />
-        </picture>
+        </div>
         <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-school-muted"><span>The PSS campus · Vayalar, Kerala</span><span>LEARN / PLAY / CREATE</span></figcaption>
       </figure>
       <div className="mt-8 grid gap-5 md:grid-cols-3">

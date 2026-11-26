@@ -12,7 +12,7 @@ interface AdmissionsSectionProps { onOpenEnquiry: () => void }
 const AdmissionsSection: FC<AdmissionsSectionProps> = ({ onOpenEnquiry }) => (
   <section id="admissions-section" aria-labelledby="admissions-heading" className="admissions-background bubbly-theme school-surface py-20 font-body text-white sm:py-24">
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-      <img src={admissionsArtwork} alt="" className="absolute right-0 top-0 h-72 w-auto max-w-none md:h-full md:w-full md:object-cover" />
+      <img src={admissionsArtwork} alt="" className="admissions-photo absolute right-0 top-0 h-72 w-auto max-w-none md:h-full md:w-full md:object-cover" />
     </div>
     <AnimatedSection className="school-container relative">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">

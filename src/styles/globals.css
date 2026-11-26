@@ -76,6 +76,44 @@
   }
 }
 
+/* Keep feedback on the control itself so its hit area stays in place. */
+@layer base {
+  @media (hover: hover) {
+    :is(a[href], button, summary, [role="button"], input:not([type="hidden"]), select, textarea):not(:disabled, [aria-disabled="true"], :focus-visible):hover {
+      outline: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+      outline-offset: 2px;
+    }
+  }
+
+  :is(a[href], button, summary, [role="button"]):not(:disabled, [aria-disabled="true"]):active {
+    filter: brightness(0.88);
+  }
+}
+
+@media (hover: hover) {
+  .gallery-photo:has(button:hover) > img {
+    filter: brightness(1.12);
+  }
+}
+
+.gallery-photo:has(button:active) > img {
+  filter: brightness(0.8);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  img:not(.hero-photo) {
+    transition: scale 480ms ease-in-out;
+  }
+
+  :is(img:hover, .gallery-photo:hover > img, :is(a, button):hover img, .image-zoom:hover > img):not(.hero-photo) {
+    scale: 1.06;
+  }
+
+  #admissions-section:hover .admissions-photo {
+    scale: 1.03;
+  }
+}
+
 /* Animate the arrow independently so button text stays steady. */
 :is(button, a, [role="button"]) :is(.lucide-arrow-up-right, .lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left) {
   translate: none;

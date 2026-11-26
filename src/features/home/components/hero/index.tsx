@@ -17,7 +17,7 @@ const Hero: FC<HeroProps> = ({
         <img
           src="/assets/images/hero-campus-courtyard.jpg"
           alt="PSS Public School courtyard and playground"
-          className="w-full h-full object-cover object-center saturate-150"
+          className="hero-photo w-full h-full object-cover object-center saturate-150"
           referrerPolicy="no-referrer"
         />
         {/* Soft white gradient overlay on left for typography readability */}
