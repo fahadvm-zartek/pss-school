@@ -14,15 +14,12 @@ const Hero: FC<HeroProps> = ({
     <section id="home-section" className="relative w-full overflow-hidden bg-[#f4f7fb] flex min-h-svh flex-col pt-16 sm:pt-20">
       {/* Background Campus Photo & Overlay */}
       <div className="absolute inset-0 z-0">
-        <picture>
-          <source media="(min-width: 1024px)" srcSet="/assets/images/hero_banner_skyview_pc.jpg.jpeg" />
-          <img
-            src="/assets/images/hero_banner_skyview_mob.jpg.jpeg"
-            alt="PSS Public School Campus Aerial"
-            className="w-full h-full object-cover object-center"
-            referrerPolicy="no-referrer"
-          />
-        </picture>
+        <img
+          src="/assets/images/hero-campus-courtyard.jpg"
+          alt="PSS Public School courtyard and playground"
+          className="w-full h-full object-cover object-center saturate-150"
+          referrerPolicy="no-referrer"
+        />
         {/* Soft white gradient overlay on left for typography readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 via-[45%] to-transparent sm:via-white/75 sm:via-[40%] sm:to-[70%] lg:via-[35%] lg:to-[65%] pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-t from-white/40 via-transparent to-transparent pointer-events-none" />
@@ -42,15 +39,13 @@ const Hero: FC<HeroProps> = ({
             </div>
 
             {/* Main Headline - Fluid scaling for all viewports */}
-            <h1 className="font-serif font-black text-3xl xs:text-4xl sm:text-6xl lg:text-[68px] xl:text-[76px] text-[#0f2b5c] leading-[1.05] tracking-tight drop-shadow-xs [@media(max-height:500px)]:text-3xl">
-              PSS PUBLIC <br className="[@media(min-width:480px)_and_(max-height:500px)]:hidden" />
-              SCHOOL
+            <h1 className="font-serif font-black text-[clamp(1.625rem,5vw,2.25rem)] sm:text-5xl lg:text-6xl xl:text-7xl text-[#0f2b5c] leading-[1.05] tracking-tight drop-shadow-xs [@media(max-height:500px)]:text-2xl">
+              PANICKAVEETIL<br />
+              SIR SEBASTIAN
+              <span className="mt-3 block font-sans text-xs sm:text-base lg:text-[17px] font-bold tracking-[0.2em] sm:tracking-[0.26em] text-slate-800">
+                PUBLIC SCHOOL
+              </span>
             </h1>
-
-            {/* Sub-heading */}
-            <p className="text-xs sm:text-base lg:text-[17px] font-bold tracking-[0.2em] sm:tracking-[0.26em] uppercase text-slate-800">
-              PANICKAVEETTIL SIR SEBASTIAN
-            </p>
 
             {/* Accent Line & Slogan */}
             <div className="pt-1 flex items-start gap-3 sm:gap-3.5 max-w-2xl">
