@@ -15,7 +15,7 @@ const AboutSection: FC<AboutSectionProps> = ({ onKnowMore }) => (
         <p className="school-eyebrow school-section-label text-school-brass">Welcome to PSS</p>
         <p className="text-xs tracking-widest text-school-muted">VAYALAR, KERALA · EST. 1985</p>
       </div>
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div className="grid gap-10 max-sm:gap-6 lg:grid-cols-12 lg:gap-16">
         <div className="flex flex-col gap-4 lg:col-span-6">
           <h2 id="about-heading" className="font-editorial text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
             Rooted in values.<br /><span className="text-school-brass">Looking ahead.</span>
@@ -26,7 +26,7 @@ const AboutSection: FC<AboutSectionProps> = ({ onKnowMore }) => (
           <SectionAction onClick={onKnowMore} className="mt-2 self-start">The PSS story</SectionAction>
         </div>
         <div className="relative lg:col-span-5 lg:col-start-8">
-          <ImageCardStack items={aboutImages} className="mx-auto aspect-[1536/2720] w-full max-w-md lg:absolute lg:inset-0 lg:h-full lg:max-w-none lg:aspect-auto" />
+          <ImageCardStack items={aboutImages} className="mx-auto aspect-[1536/2720] w-full max-w-md max-sm:aspect-square max-sm:max-w-xs lg:absolute lg:inset-0 lg:h-full lg:max-w-none lg:aspect-auto" />
         </div>
       </div>
       <dl id="institution-section" className="mt-8 grid grid-cols-2 gap-y-6 border-t border-school-line pt-6 sm:mt-10 sm:grid-cols-4 sm:pt-8">

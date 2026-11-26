@@ -61,7 +61,7 @@ const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-40 py-2 sm:py-2.5 px-2.5 sm:px-4 lg:px-6 pointer-events-none transition-transform duration-300 ease-in-out motion-reduce:transition-none focus-within:translate-y-0 ${
+      className={`school-header fixed top-0 left-0 right-0 z-40 py-2 sm:py-2.5 px-2.5 sm:px-4 lg:px-6 pointer-events-none transition-transform duration-300 ease-in-out motion-reduce:transition-none focus-within:translate-y-0 ${
         visible 
           ? 'translate-y-0' 
           : '-translate-y-28 lg:-translate-y-[380px]'
@@ -71,13 +71,13 @@ const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-[1720px] mx-auto flex items-center justify-between gap-2 sm:gap-3 lg:gap-4 relative">
         
         {/* Floating Dark Capsule Pill Bar - Order: Logo -> Home-Contact -> Admission Enquiry -> Banner (z-30 so it sits in front of mobile banner) */}
-        <div className="w-full bg-[#0f2b5c] text-white rounded-full px-2.5 sm:px-3 lg:px-3.5 py-1.5 sm:py-2 shadow-[0_8px_30px_rgba(0,0,0,0.22)] border border-[#1a3d6e] flex items-center justify-between gap-2 sm:gap-3 lg:gap-3.5 transition-all pointer-events-auto relative z-30">
+        <div className="school-header-bar w-full bg-[#0f2b5c] text-white rounded-full px-2.5 sm:px-3 lg:px-3.5 py-1.5 sm:py-2 shadow-[0_8px_30px_rgba(0,0,0,0.22)] border border-[#1a3d6e] flex items-center justify-between gap-2 sm:gap-3 lg:gap-3.5 transition-all pointer-events-auto relative z-30">
           
           {/* 1. LOGO: Circular White Crest + School Title */}
           <AppLink href="#home-section" aria-label="PSS Public School home"
-            className="flex items-center gap-2 sm:gap-2.5 cursor-pointer group shrink-0 select-none pl-0.5"
+            className="school-header-brand flex items-center gap-2 sm:gap-2.5 cursor-pointer group shrink-0 select-none pl-0.5"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center p-1 shadow-xs shrink-0 transition-transform group-hover:scale-105">
+            <div className="school-header-crest w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center p-1 shadow-xs shrink-0 transition-transform group-hover:scale-105">
               <img 
                 src="/assets/images/pss_logo.jpg" 
                 alt="PSS Public School Crest" 
@@ -87,7 +87,7 @@ const Navbar: React.FC<NavbarProps> = ({
             </div>
             
             <div className="flex flex-col justify-center pr-1">
-              <span className="font-serif font-black text-white tracking-tight text-xs sm:text-sm lg:text-[14.5px] xl:text-[16px] leading-tight group-hover:text-amber-300 transition-colors whitespace-nowrap">
+              <span className="school-header-name font-serif font-black text-white tracking-tight text-xs sm:text-sm lg:text-[14.5px] xl:text-[16px] leading-tight group-hover:text-amber-300 transition-colors whitespace-nowrap">
                 PSS PUBLIC SCHOOL
               </span>
               <span className="hidden 2xl:inline-block text-[8px] tracking-[0.2em] uppercase font-bold text-slate-400 whitespace-nowrap">
@@ -119,10 +119,10 @@ const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* 3. ADMISSION ENQUIRY: Positioned after navigation links */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="school-header-actions flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => onNavigate('Admission Enquiry')}
-              className="bg-white hover:bg-slate-100 text-slate-950 font-black text-[11px] sm:text-xs xl:text-[13px] px-2.5 sm:px-4 xl:px-5 py-1.5 sm:py-2 rounded-full shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer whitespace-nowrap flex items-center gap-1 sm:gap-1.5 group/btn"
+              className="school-header-enquiry bg-white hover:bg-slate-100 text-slate-950 font-black text-[11px] sm:text-xs xl:text-[13px] px-2.5 sm:px-4 xl:px-5 py-1.5 sm:py-2 rounded-full shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer whitespace-nowrap flex items-center gap-1 sm:gap-1.5 group/btn"
             >
               <span><span className="hidden sm:inline">Admission </span>Enquiry</span>
               <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-700 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
@@ -135,7 +135,7 @@ const Navbar: React.FC<NavbarProps> = ({
               aria-controls="mobile-navigation"
               onClick={() => { setVisible(true); setMobileMenuOpen(!mobileMenuOpen); }}
               aria-label="Toggle menu"
-              className="lg:hidden p-1.5 text-slate-300 hover:text-white hover:bg-white/15 rounded-full transition-colors cursor-pointer"
+              className="school-header-menu lg:hidden p-1.5 text-slate-300 hover:text-white hover:bg-white/15 rounded-full transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -235,8 +235,8 @@ const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile / Tablet Drawer */}
       {mobileMenuOpen && (
         <div id="mobile-navigation" className="max-h-[calc(100dvh-6rem)] overflow-y-auto lg:hidden mt-2 max-w-[1720px] mx-auto bg-[#0f2b5c] text-white rounded-3xl border border-[#1a3d6e] p-4 shadow-2xl animate-fade-in pointer-events-auto">
-          {/* Mobile School Values Banner */}
-          <div className="mb-3.5 p-3 bg-gradient-to-r from-[#082046] to-[#0f3b7a] rounded-2xl text-white border border-blue-600/40">
+          {/* Tablet School Values Banner */}
+          <div className="mb-3.5 p-3 bg-gradient-to-r from-[#082046] to-[#0f3b7a] rounded-2xl text-white border border-blue-600/40 max-sm:hidden">
             <span className="text-[10px] font-bold uppercase tracking-widest text-amber-300 block mb-1.5">
               PSS Core Pillars
             </span>

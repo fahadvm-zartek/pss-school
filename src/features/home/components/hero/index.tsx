@@ -13,7 +13,7 @@ const Hero: FC<HeroProps> = ({
   return (
     <section id="home-section" className="relative w-full overflow-hidden bg-[#f4f7fb] flex min-h-svh flex-col pt-16 sm:pt-20">
       {/* Background Campus Photo & Overlay */}
-      <div className="absolute inset-0 z-0">
+      <div className="hero-backdrop absolute inset-0 z-0">
         <img
           src="/assets/images/hero-campus-courtyard.jpg"
           alt="PSS Public School courtyard and playground"
@@ -21,19 +21,19 @@ const Hero: FC<HeroProps> = ({
           referrerPolicy="no-referrer"
         />
         {/* Soft white gradient overlay on left for typography readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 via-[45%] to-transparent sm:via-white/75 sm:via-[40%] sm:to-[70%] lg:via-[35%] lg:to-[65%] pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-white/40 via-transparent to-transparent pointer-events-none" />
+        <div className="hero-overlay-side absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 via-[45%] to-transparent sm:via-white/75 sm:via-[40%] sm:to-[70%] lg:via-[35%] lg:to-[65%] pointer-events-none" />
+        <div className="hero-overlay-base absolute inset-0 bg-gradient-to-t from-white/40 via-transparent to-transparent pointer-events-none" />
       </div>
 
       {/* Hero Content Area - Enhanced Spacing & Scale */}
-      <div className="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 lg:pt-8 pb-6 flex-1 flex flex-col justify-center [@media(max-height:500px)]:py-2">
+      <div className="hero-content relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 lg:pt-8 pb-6 flex-1 flex flex-col justify-center [@media(max-height:500px)]:py-2">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Column: Sizable Typography & Slogan */}
-          <div className="lg:col-span-8 space-y-4 sm:space-y-5 lg:space-y-6 max-w-3xl [@media(max-height:700px)]:space-y-3 [@media(max-height:500px)]:space-y-2">
+          <div className="hero-copy lg:col-span-8 space-y-4 sm:space-y-5 lg:space-y-6 max-w-3xl [@media(max-height:700px)]:space-y-3 [@media(max-height:500px)]:space-y-2">
             {/* Eyebrow Label */}
             <div className="inline-flex items-center gap-2">
-              <span className="school-section-label text-xs sm:text-sm font-extrabold tracking-[0.24em] uppercase text-[#b45309]">
+              <span className="hero-eyebrow school-section-label text-xs sm:text-sm font-extrabold tracking-[0.24em] uppercase text-[#b45309]">
                 A LEGACY OF LEARNING
               </span>
             </div>
@@ -48,7 +48,7 @@ const Hero: FC<HeroProps> = ({
             </h1>
 
             {/* Accent Line & Slogan */}
-            <div className="pt-1 flex items-start gap-3 sm:gap-3.5 max-w-2xl">
+            <div className="hero-tagline pt-1 flex items-start gap-3 sm:gap-3.5 max-w-2xl">
               <div className="w-6 sm:w-8 h-1 sm:h-1.5 bg-[#d97706] rounded-full mt-1.5 sm:mt-2 shrink-0" />
               <p className="text-sm sm:text-lg lg:text-xl font-semibold text-slate-800 leading-snug">
                 Nurturing young minds with knowledge, values and a vision for a better tomorrow.
@@ -56,14 +56,14 @@ const Hero: FC<HeroProps> = ({
             </div>
 
             {/* Extended Educational Philosophy Paragraph */}
-            <div className="pl-0 sm:pl-6 lg:pl-11 max-w-2xl pt-1 [@media(max-height:700px)]:hidden">
+            <div className="hero-description pl-0 sm:pl-6 lg:pl-11 max-w-2xl pt-1 [@media(max-height:700px)]:hidden">
               <p className="text-xs sm:text-sm lg:text-base text-slate-600 leading-relaxed font-semibold">
                 At PSS Public School, we believe education is more than academic success. It is about nurturing curiosity, building character and empowering every child to discover their potential. Through a balanced blend of knowledge, values, creativity and real-world experiences, we prepare our students to face the future with confidence.
               </p>
             </div>
 
             {/* Interactive Call-To-Action Pathway Buttons */}
-            <div className="pl-0 sm:pl-6 lg:pl-11 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 [@media(min-width:480px)_and_(max-height:500px)]:flex-row">
+            <div className="hero-actions pl-0 sm:pl-6 lg:pl-11 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 [@media(min-width:480px)_and_(max-height:500px)]:flex-row">
               <button
                 onClick={onScrollToAbout}
                 className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 [@media(max-height:500px)]:px-3 [@media(max-height:500px)]:py-2 bg-[#0f2b5c] hover:bg-[#071a38] text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase rounded-xl shadow-md hover:shadow-xl transition-all duration-300 group hover:-translate-y-0.5 cursor-pointer w-full sm:w-auto"

@@ -1,6 +1,7 @@
 @import "./fonts.css";
 @import "tailwindcss";
 @import "./bubbly-theme.css";
+@import "./mobile-hero.css";
 
 @theme {
   --font-editorial: 'Newsreader', Georgia, serif;

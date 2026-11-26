@@ -1,0 +1,142 @@
+@media (width < 640px) {
+  .school-header {
+    padding: 0.5rem;
+  }
+
+  .school-header-bar {
+    gap: 0.375rem;
+    padding: 0.25rem 0.375rem 0.25rem 0.5rem;
+    box-shadow: 0 6px 20px rgb(15 43 92 / 22%);
+  }
+
+  .school-header-brand {
+    gap: 0.375rem;
+    padding-inline-start: 0;
+  }
+
+  .school-header-crest {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .school-header-name {
+    font-size: clamp(0.6875rem, 3.25vw, 0.9375rem);
+    line-height: 1.1;
+  }
+
+  .school-header-actions {
+    gap: 0.25rem;
+  }
+
+  .school-header-enquiry {
+    min-height: 2.5rem;
+    padding-inline: clamp(0.5rem, 2.25vw, 0.875rem);
+  }
+
+  .school-header-menu {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    padding: 0;
+  }
+
+  #home-section {
+    min-height: 0;
+    padding-top: 0;
+  }
+
+  .hero-backdrop {
+    bottom: auto;
+    height: clamp(23rem, 108vw, 32rem);
+  }
+
+  .hero-backdrop .hero-photo {
+    object-position: 62% top;
+    filter: none;
+  }
+
+  .hero-backdrop .hero-overlay-side {
+    background: linear-gradient(90deg, rgb(255 255 255 / 58%), rgb(255 255 255 / 12%) 75%, transparent);
+  }
+
+  .hero-backdrop .hero-overlay-base {
+    background: linear-gradient(180deg, transparent 12%, rgb(244 247 251 / 68%) 35%, #f4f7fb 81%);
+  }
+
+  .hero-content {
+    justify-content: flex-start;
+    padding: clamp(8rem, 36vw, 10.5rem) clamp(1rem, 4.5vw, 1.75rem) 1.75rem;
+  }
+
+  .hero-copy {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.75rem, 3.3vw, 1rem);
+  }
+
+  .hero-copy > * {
+    margin-block: 0;
+  }
+
+  .hero-eyebrow {
+    gap: 0.5rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.19em;
+  }
+
+  .hero-eyebrow::before {
+    width: 1.25rem;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.75rem, 7.1vw, 2.75rem);
+    line-height: 1.07;
+  }
+
+  .hero-copy h1 span {
+    margin-top: 0.5rem;
+    font-size: clamp(0.6875rem, 2.7vw, 0.875rem);
+  }
+
+  .hero-tagline {
+    gap: 0.625rem;
+    padding-top: 0;
+  }
+
+  .hero-tagline > div {
+    width: 1rem;
+  }
+
+  .hero-tagline p {
+    font-size: clamp(0.875rem, 3.6vw, 1.0625rem);
+    line-height: 1.4;
+  }
+
+  .hero-description {
+    display: block;
+    padding-top: 0;
+  }
+
+  .hero-description p {
+    color: #334155;
+    font-size: clamp(0.8125rem, 3.25vw, 0.9375rem);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 0.625rem;
+    padding-top: 0.25rem;
+  }
+
+  .hero-actions button {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.045em;
+  }
+}

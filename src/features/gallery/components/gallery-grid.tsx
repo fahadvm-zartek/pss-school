@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type FC } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type FC } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { GalleryPhoto } from '../constants/gallery-photos';
 
@@ -6,8 +6,19 @@ interface GalleryGridProps {
   photos: readonly GalleryPhoto[];
 }
 
-const GalleryGrid: FC<GalleryGridProps> = ({ photos }) => {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+const mobileQuery = '(width < 640px)';
+const isMobileViewport = () => window.matchMedia(mobileQuery).matches;
+const subscribeToViewport = (onChange: () => void) => {
+  const media = window.matchMedia(mobileQuery);
+  media.addEventListener('change', onChange);
+  return () => media.removeEventListener('change', onChange);
+};
+
+const GalleryGrid: FC<GalleryGridProps> = ({ photos: allPhotos }) => {
+  const isMobile = useSyncExternalStore(subscribeToViewport, isMobileViewport, () => false);
+  const photos = isMobile ? allPhotos.slice(0, 5) : allPhotos;
+  const [requestedIndex, setSelectedIndex] = useState<number | null>(null);
+  const selectedIndex = requestedIndex === null ? null : Math.min(requestedIndex, photos.length - 1);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const selectedPhoto = selectedIndex === null ? null : photos[selectedIndex];
@@ -28,7 +39,8 @@ const GalleryGrid: FC<GalleryGridProps> = ({ photos }) => {
   }, [isOpen]);
 
   const movePhoto = (direction: number) => {
-    setSelectedIndex((index) => index === null ? null : (index + direction + photos.length) % photos.length);
+    if (selectedIndex === null) return;
+    setSelectedIndex((selectedIndex + direction + photos.length) % photos.length);
   };
 
   const closeViewer = () => setSelectedIndex(null);
