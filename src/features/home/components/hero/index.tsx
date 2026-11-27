@@ -1,3 +1,4 @@
+import { schoolAffiliation } from '@/constants/school-affiliation';
 import type { FC } from 'react';
 import { ArrowRight, GraduationCap, Award, BookOpen, Sparkles } from 'lucide-react';
 
@@ -93,7 +94,7 @@ const Hero: FC<HeroProps> = ({
                     </span>
                   </div>
                   <span className="text-[9px] sm:text-[10px] font-bold text-blue-200/90 tracking-widest uppercase">
-                    Affiliation: 930869
+                    Affiliation: {schoolAffiliation.number}
                   </span>
                 </div>
                 

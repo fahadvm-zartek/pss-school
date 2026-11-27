@@ -80,7 +80,7 @@ const AcademicsSection: FC = () => {
           <p className="school-eyebrow school-section-label mb-4 text-school-brass">The learning journey</p>
           <h2 id="academics-heading" className="font-editorial text-4xl leading-tight tracking-tight sm:text-5xl">A foundation for<br /><span>every chapter.</span></h2>
           <p className="school-copy mt-4">From first discoveries to independent thinking, learning at PSS grows with your child.</p>
-          <p className="mt-6 border-t border-school-line pt-4 text-xs uppercase tracking-widest text-school-muted">CBSE · Nursery to Class XII</p>
+          <p className="mt-6 border-t border-school-line pt-4 text-xs uppercase tracking-widest text-school-muted">CBSE · Play School to Class XII</p>
         </div>
         <ol className="space-y-4 lg:col-span-8">
           {academicPrograms.map((program, index) => (
@@ -90,7 +90,7 @@ const AcademicsSection: FC = () => {
                 <h3 className="font-editorial text-2xl sm:text-3xl">{program.title}</h3>
                 <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-school-muted">{program.detail}</p>
               </div>
-              <p className="text-base leading-relaxed text-school-muted sm:col-span-6">{program.description}</p>
+              <p className="whitespace-pre-line text-base leading-relaxed text-school-muted sm:col-span-6">{program.description}</p>
             </li>
           ))}
         </ol>

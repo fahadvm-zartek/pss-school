@@ -1,10 +1,11 @@
+import { schoolAffiliation } from '@/constants/school-affiliation';
 import type { StatCardProps } from '../components/institution/stat-card';
 
 export const institutionStats: Omit<StatCardProps, 'isVisible'>[] = [
   {
-    endValue: 930472,
+    endValue: schoolAffiliation.number,
     label: 'CBSE AFFILIATION',
-    sublabel: 'School Code: 75440',
+    sublabel: `School Code: ${schoolAffiliation.schoolCode}`,
     duration: 2200,
     delay: 0,
   },

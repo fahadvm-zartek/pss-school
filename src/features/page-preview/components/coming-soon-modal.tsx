@@ -1,3 +1,4 @@
+import { schoolContact } from '@/constants/school-contact';
 import ModalFrame from '@/components/ui/overlays/modal-frame';
 import type { FC, FormEvent } from 'react';
 import { useState } from 'react';
@@ -129,11 +130,11 @@ const ComingSoonModal: FC<ComingSoonModalProps> = ({
                 <span>0478 282 2610</span>
               </a>
               <a 
-                href="mailto:psspublicschool@gmail.com" 
+                href={'mailto:' + schoolContact.email}
                 className="inline-flex items-center gap-1.5 text-school-ink hover:text-school-navy transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-school-navy" />
-                <span>psspublicschool@gmail.com</span>
+                <span>{schoolContact.email}</span>
               </a>
             </div>
 

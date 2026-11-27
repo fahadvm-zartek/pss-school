@@ -1,3 +1,4 @@
+import { schoolAffiliation } from '@/constants/school-affiliation';
 import type { FC } from 'react';
 import AppLink from '@/components/ui/navigation/app-link';
 import { schoolContact } from '@/constants/school-contact';
@@ -16,6 +17,7 @@ const Footer: FC<FooterProps> = ({ onNavigate }) => (
           </AppLink>
           <p className="mb-5 mt-5 max-w-sm text-base leading-relaxed text-white/70">Nurturing young minds with knowledge, values and a vision for a better tomorrow.</p>
           <address className="max-w-xs text-sm not-italic leading-relaxed text-white/60">{schoolContact.address}</address>
+          <p className="mt-3 text-sm text-white/60">CBSE Affiliation No. {schoolAffiliation.number}<br />School Code {schoolAffiliation.schoolCode}</p>
           <div className="mt-6 flex gap-5 text-xs text-white/75">
             <button type="button" onClick={() => onNavigate('Facebook Page')} className="hover:underline">Facebook</button>
             <AppLink href="https://www.instagram.com/psss.vayalar/" target="_blank" rel="noopener noreferrer" className="hover:underline">Instagram</AppLink>
