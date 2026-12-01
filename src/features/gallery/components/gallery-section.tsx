@@ -4,6 +4,8 @@ import AppLink from '@/components/ui/navigation/app-link';
 import { galleryPhotos } from '../constants/gallery-photos';
 import GalleryGrid from './gallery-grid';
 
+const homepagePhotos = galleryPhotos.slice(-6);
+
 const GallerySection: FC = () => (
   <section id="gallery-section" aria-labelledby="gallery-heading" className="bubbly-theme school-surface bg-school-sage py-16 text-school-ink sm:py-20">
     <div className="school-container">
@@ -16,7 +18,7 @@ const GallerySection: FC = () => (
           Show more <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </AppLink>
       </div>
-      <GalleryGrid photos={galleryPhotos} />
+      <GalleryGrid photos={homepagePhotos} />
     </div>
   </section>
 );

@@ -1,3 +1,4 @@
+import { schoolContact } from '@/constants/school-contact';
 import { navItems } from '@/components/layout/navigation/navigation-config';
 import { useActiveSection } from '@/hooks/use-active-section';
 import { resolveHomeSection } from '../utils/resolve-home-section';
@@ -21,7 +22,7 @@ export const useHomePage = () => {
     }
 
     if (page.toLowerCase() === 'instagram') {
-      window.open('https://www.instagram.com/psss.vayalar/', '_blank', 'noopener,noreferrer');
+      window.open(schoolContact.instagram, '_blank', 'noopener,noreferrer');
       return;
     }
 
@@ -31,11 +32,6 @@ export const useHomePage = () => {
     }
 
     setComingSoonPageTitle(page);
-    setComingSoonModalOpen(true);
-  };
-
-  const handleOpenEvent = (eventTitle: string) => {
-    setComingSoonPageTitle(`Event Details: ${eventTitle}`);
     setComingSoonModalOpen(true);
   };
 
@@ -56,7 +52,6 @@ export const useHomePage = () => {
     searchModalOpen,
     setSearchModalOpen,
     handleNavigate,
-    handleOpenEvent,
     handleScrollToAbout
   };
 };

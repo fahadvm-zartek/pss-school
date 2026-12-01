@@ -1,36 +1,33 @@
 import { schoolAffiliation } from '@/constants/school-affiliation';
 import ModalFrame from '@/components/ui/overlays/modal-frame';
 import { SAMPLE_NOTICES } from '@/temp/notices-data';
+import type { SchoolNotice } from '@/services/school-content-types';
 import type { FC } from 'react';
 import { useState } from 'react';
-import { X, Bell, FileText, Calendar, Download, Sparkles, Filter } from 'lucide-react';
+import { X, Bell, FileText, Calendar, Filter } from 'lucide-react';
 
 interface NoticeboardModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSelectNotice?: (title: string) => void;
+  notices?: SchoolNotice[];
+  onSelectNotice?: (notice: SchoolNotice) => void;
 }
 
 const NoticeboardModal: FC<NoticeboardModalProps> = ({
   isOpen,
   onClose,
   onSelectNotice,
+  notices = SAMPLE_NOTICES,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [downloadSuccess, setDownloadSuccess] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
   const categories = ['All', 'Academic', 'Event', 'Admission', 'General'];
 
   const filteredNotices = selectedCategory === 'All'
-    ? SAMPLE_NOTICES
-    : SAMPLE_NOTICES.filter((n) => n.category === selectedCategory);
-
-  const handleDownload = (title: string) => {
-    setDownloadSuccess(title);
-    setTimeout(() => setDownloadSuccess(null), 3000);
-  };
+    ? notices
+    : notices.filter((n) => n.category === selectedCategory);
 
   return (
     <ModalFrame onClose={onClose} titleId="noticeboard-dialog-title" className="max-w-2xl">
@@ -84,12 +81,7 @@ const NoticeboardModal: FC<NoticeboardModalProps> = ({
 
         {/* Notices list */}
         <div className="p-6 overflow-y-auto space-y-3.5 flex-1">
-          {downloadSuccess && (
-            <div className="rounded-2xl p-3 bg-school-ivory border border-school-line text-school-navy text-xs font-medium flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-school-navy shrink-0" />
-              <span>Simulated download started for circular: &quot;{downloadSuccess}&quot;</span>
-            </div>
-          )}
+          {filteredNotices.length === 0 && <p>No notices in this category.</p>}
 
           {filteredNotices.map((notice) => (
             <div
@@ -119,28 +111,13 @@ const NoticeboardModal: FC<NoticeboardModalProps> = ({
                   )}
                 </div>
 
-                <h4 
-                  tabIndex={0}
-                  role="button"
-                  onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelectNotice?.(notice.title); } }}
-                  onClick={() => onSelectNotice && onSelectNotice(notice.title)}
-                  className="text-sm font-semibold text-school-ink group-hover:text-school-navy cursor-pointer transition-colors leading-snug"
-                >
-                  {notice.title}
+                <h4>
+                  <button type="button" onClick={() => onSelectNotice?.(notice)} className="text-left text-sm font-semibold text-school-ink hover:underline">
+                    {notice.title}
+                  </button>
                 </h4>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0 sm:self-center">
-                <button
-                  type="button"
-                  onClick={() => handleDownload(notice.title)}
-                  title="Download circular PDF"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-school-navy bg-school-ivory hover:bg-school-ivory border border-school-line transition-colors"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Circular PDF</span>
-                </button>
-              </div>
             </div>
           ))}
         </div>

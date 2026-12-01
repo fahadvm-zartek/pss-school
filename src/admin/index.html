@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Content Admin | PSS Public School</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <main>
+    <p id="status" role="status" aria-live="polite"></p>
+    <form id="login" class="panel login" hidden>
+      <div class="brand login-brand"><span class="brand-mark" aria-hidden="true">P</span><span>PSS Public School<small>Content administration</small></span></div>
+      <h1>Sign in</h1>
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" autocomplete="current-password" required>
+      <button type="submit" class="primary">Sign in</button>
+      <a class="login-link" href="/">Back to the school website</a>
+    </form>
+    <section id="dashboard" aria-label="Content dashboard" hidden>
+      <aside class="sidebar" aria-label="Admin sidebar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">P</span><span>PSS Admin</span></div>
+        <nav id="collections" aria-label="Content sections"></nav>
+        <div class="sidebar-footer">
+          <a href="/">View website <span aria-hidden="true">↗</span></a>
+          <button id="logout" type="button">Sign out</button>
+        </div>
+      </aside>
+      <div class="dashboard-main">
+        <header class="dashboard-header">
+          <div><h1 id="page-title" tabindex="-1">Dashboard</h1><p id="page-description">Manage content published on the school website.</p></div>
+        </header>
+        <div id="dashboard-status"></div>
+        <div id="overview" class="overview">
+          <div id="metrics" class="metrics" aria-label="Published content totals"></div>
+          <div class="overview-panels">
+            <section class="panel" aria-labelledby="distribution-title">
+              <h2 id="distribution-title">Content by section</h2>
+              <ul id="distribution" class="distribution"></ul>
+            </section>
+            <section class="panel" aria-labelledby="notices-title">
+              <h2 id="notices-title">Noticeboard</h2>
+              <ul id="notice-preview" class="notice-preview"></ul>
+              <p id="no-notices" class="empty" hidden>No notices published yet.</p>
+            </section>
+          </div>
+        </div>
+        <div id="workspace" class="workspace" hidden>
+          <section class="panel" aria-labelledby="collection-title">
+            <div class="panel-heading">
+              <h2 id="collection-title"></h2>
+              <button id="add" type="button" class="primary"></button>
+            </div>
+            <ul id="items" class="items"></ul>
+            <p id="empty" hidden>No entries yet.</p>
+          </section>
+          <form id="editor" class="panel editor" hidden>
+            <h2 id="editor-title"></h2>
+            <div id="fields"></div>
+            <footer class="actions">
+              <button type="submit" class="primary">Publish</button>
+              <button id="cancel" type="button">Cancel</button>
+            </footer>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form method="dialog">
+      <h2 id="delete-title">Remove this entry?</h2>
+      <p id="delete-name"></p>
+      <div class="actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="delete" class="danger">Remove</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

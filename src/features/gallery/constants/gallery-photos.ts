@@ -1,13 +1,16 @@
-import { eventsList } from '@/temp/events-data';
-import principalOfficePhoto from '@/assets/images/image.png';
+import type { Content } from '../../../services/school-content-types.ts';
 
-export interface GalleryPhoto {
-  image: string;
-  title: string;
-}
+export type GalleryPhoto = Omit<Content['gallery'][number], 'id'> & { id?: string };
 
-export const galleryPhotos: readonly GalleryPhoto[] = [
-  ...eventsList,
-  { image: '/assets/images/hero-campus-courtyard.jpg', title: 'PSS School' },
-  { image: principalOfficePhoto, title: 'From the principal’s office' },
-];
+export const galleryPhotos: Content['gallery'] = [
+  ['childrens-day', "Children's Day"],
+  ['cultural-day', 'Cultural Day'],
+  ['cultural-fest-day', 'Cultural Fest Day'],
+  ['exhibition-events', 'Exhibition Events'],
+  ['exhibition', 'Exhibition'],
+  ['onam-01', 'Onam Celebrations'],
+  ['onam-02', 'Onam Activities'],
+  ['sports-day-02', 'Sports Day Activities'],
+  ['sports-day-winner', 'Sports Day Winner'],
+  ['sports-day', 'Sports Day'],
+].map(([id, title]) => ({ id, title, image: '/assets/images/gallery/' + id + '.jpg' }));

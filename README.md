@@ -13,6 +13,55 @@ Open http://localhost:3000.
 
 If PowerShell blocks `npm.ps1`, use `npm.cmd` in the commands above and below.
 
+## Manage school content
+
+Use Node.js 24 or later. Copy `backend/.env.example` to `backend/.env` and set
+`PSS_ADMIN_EMAIL` and a unique `PSS_ADMIN_PASSWORD` of at least 12 characters.
+Set both variables in your hosting service's environment for production.
+Start the content server.
+
+```sh
+npm run backend
+```
+
+In development, run `npm run dev` separately and open
+`http://localhost:3000/admin/`. Sign in to add, edit, or remove journal stories,
+notices, calendar entries, and gallery photos. Story covers and gallery photos
+can use an HTTPS image URL or an uploaded JPEG, PNG, or WebP up to 8 MB.
+All frontend pages live in `src/`, including `src/admin/`. Copy the root
+`.env.example` to `.env.local` to configure Vite's backend origin.
+Backend credentials belong in `backend/.env`. When hosting the frontend on
+Vercel and the API on Render,
+rewrite `/api/:path*` and `/school-media/:path*` to the corresponding Render
+paths. Vercel serves `/admin/` from the frontend build.
+
+Changes are published when you select **Publish** and appear on the next page
+load. The first run starts with the site's existing entries. The public site
+uses its bundled content if the API is unavailable.
+
+For production, run `npm run build`, then run `npm run backend` to serve the
+website, API, and admin panel together. Put the server behind an HTTPS reverse
+proxy and set `PSS_SECURE_COOKIES=true`. If the proxy runs in a separate
+container, set `PSS_HOST=0.0.0.0` and expose the port only to the proxy.
+Set `MONGODB_URI` in `backend/.env` or in the hosting service's environment
+variables to store published content in MongoDB. The database defaults to
+`pss_school` and can be set with `MONGODB_DATABASE`.
+
+Before deploying to a new database, run this locally to import your edited
+`content.json` using the same MongoDB settings as production:
+
+```sh
+npm run backend -- --migrate-content
+```
+
+The import preserves existing published MongoDB content. On ordinary startup,
+an empty MongoDB store initializes from the local file when available, or from
+the bundled entries. Local JSON storage is used when `MONGODB_URI` is unset.
+Keep any locally hosted images on persistent storage under `PSS_DATA_DIR`
+or migrate them to Cloudinary. Restarting the server ends admin sessions.
+
+Run `npm run test:backend` to check authentication and persistence.
+
 ## Check and build
 
 ```sh
@@ -24,8 +73,7 @@ npm run build
 Production files are generated in `dist/`. Use `npm run preview` to serve that build.
 
 The homepage includes responsive navigation, school sections, search, noticeboard,
-and admission enquiry modals. Admission submission is a UI demonstration only;
-it does not store data or contact the school. Several reference links open
+and admission enquiries with a WhatsApp handoff. Several reference links open
 the reference's coming-soon dialog. Typography is served locally; normal page
 loads and builds do not require Google Fonts access.
 
@@ -33,7 +81,7 @@ All seven main navbar items link to sections on this homepage: Home, About Us,
 Academics, Admissions, Campus Life, Events, and Contact. Fragment URLs support
 direct section links and browser history. The active navbar item follows the
 visible section; mobile selection closes the menu. Admission Enquiry opens the
-existing demo dialog. `npm test` verifies destinations and active-link markup.
+WhatsApp enquiry form. `npm test` verifies destinations and active-link markup.
 
 ## Source structure
 

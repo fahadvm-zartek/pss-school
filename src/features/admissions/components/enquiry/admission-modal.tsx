@@ -1,7 +1,17 @@
 import ModalFrame from '@/components/ui/overlays/modal-frame';
-import type { FC, FormEvent } from 'react';
-import { useEffect, useRef, useState } from 'react';
-import { X, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
+import type { ChangeEvent, FC, FormEvent } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
+import { X, MessageCircle, ArrowRight } from 'lucide-react';
+import { schoolContact } from '@/constants/school-contact';
+import { enquiryReducer, initialEnquiry } from './form/enquiry-form-reducer';
+import { fieldIds, fieldOrder, mobileCountryCode, type EnquiryField } from './form/enquiry-form-types';
+import { validateEnquiry } from './form/enquiry-form-validators';
+
+const FieldError: FC<{ field: EnquiryField; message?: string }> = ({ field, message }) => (
+  <p id={`${fieldIds[field]}-error`} aria-live="polite" className="text-sm text-red-700 not-empty:mt-2">
+    {message}
+  </p>
+);
 
 interface AdmissionModalProps {
   isOpen: boolean;
@@ -9,46 +19,69 @@ interface AdmissionModalProps {
 }
 
 const AdmissionModal: FC<AdmissionModalProps> = ({ isOpen, onClose }) => {
-  const [formData, setFormData] = useState({
-    studentName: '',
-    grade: 'Kindergarten (LKG / UKG)',
-    parentName: '',
-    phone: '',
-    email: '',
-  });
+  const [{ values: formData, fieldStatus, submitted }, dispatch] = useReducer(enquiryReducer, initialEnquiry);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
+  const whatsappTitle = useRef<HTMLHeadingElement>(null);
 
-  const [submitted, setSubmitted] = useState(false);
-  const [applicationId, setApplicationId] = useState('');
-  const successTitle = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => { if (submitted) successTitle.current?.focus(); }, [submitted]);
+  useEffect(() => { if (whatsappUrl) whatsappTitle.current?.focus(); }, [whatsappUrl]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const errors = validateEnquiry(formData);
+  const visibleError = (field: EnquiryField) =>
+    submitted || fieldStatus[field] === 'blurred' ? errors[field] : undefined;
+
+  const fieldProps = (field: EnquiryField) => ({
+    id: fieldIds[field],
+    value: formData[field],
+    required: true,
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+      dispatch({ type: 'change', field, value: event.target.value }),
+    onBlur: () => dispatch({ type: 'blur', field }),
+    'aria-invalid': visibleError(field) ? true : undefined,
+    'aria-describedby': visibleError(field) ? `${fieldIds[field]}-error` : undefined,
+  });
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const randomId = `PSS-24-${Math.floor(1000 + Math.random() * 9000)}`;
-    setApplicationId(randomId);
-    setSubmitted(true);
+    dispatch({ type: 'submit' });
+    const firstInvalidField = fieldOrder.find((field) => errors[field]);
+    if (firstInvalidField) {
+      e.currentTarget.querySelector<HTMLElement>(`#${fieldIds[firstInvalidField]}`)?.focus();
+      return;
+    }
+    const message = [
+      '*Admission Enquiry | PSS Public School*',
+      '',
+      'Dear Admissions Team,',
+      '',
+      'I would like to enquire about admission to PSS Public School. Please find my details below.',
+      '',
+      `*Parent / Guardian Full Name:* ${formData.parentName.trim()}`,
+      `*Mobile Contact:* ${mobileCountryCode} ${formData.phone}`,
+      `*Grade of Admission:* ${formData.grade}`,
+      `*Email Address:* ${formData.email.trim()}`,
+      '',
+      'Could you please let me know the next steps in the admission process?',
+      '',
+      'Thank you for your time.',
+    ].join('\n');
+    const url = `${schoolContact.whatsapp}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setWhatsappUrl(url);
   };
 
   const handleReset = () => {
-    setSubmitted(false);
-    setFormData({
-      studentName: '',
-      grade: 'Kindergarten (LKG / UKG)',
-      parentName: '',
-      phone: '',
-      email: '',
-    });
+    setWhatsappUrl('');
+    dispatch({ type: 'reset' });
     onClose();
   };
 
   return (
-    <ModalFrame onClose={onClose} titleId="admission-dialog-title" className="max-w-lg">
+    <ModalFrame onClose={whatsappUrl ? handleReset : onClose} titleId="admission-dialog-title" className="max-w-lg">
       {/* Close Button */}
         <button
-          onClick={onClose}
+          onClick={whatsappUrl ? handleReset : onClose}
           aria-label="Close modal"
           className="absolute top-5 right-5 z-10 w-10 h-10 bg-school-ivory hover:bg-slate-200 text-school-muted hover:text-school-ink flex items-center justify-center transition-colors cursor-pointer"
         >
@@ -57,35 +90,23 @@ const AdmissionModal: FC<AdmissionModalProps> = ({ isOpen, onClose }) => {
 
         {/* Content */}
         <div className="px-7 sm:px-10 pt-8 sm:pt-10 pb-8 sm:pb-10">
-          {submitted ? (
-            /* ─── Success State ─── */
+          {whatsappUrl ? (
             <div className="text-center py-4 space-y-5">
               <div className="rounded-full w-16 h-16 bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
-                <CheckCircle2 className="w-9 h-9" />
+                <MessageCircle className="w-9 h-9" aria-hidden="true" />
               </div>
               <div className="space-y-1.5">
-                <div className="rounded-full inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <Sparkles className="w-3.5 h-3.5 text-school-brass" />
-                  Enquiry Successfully Received
-                </div>
-                <h4 id="admission-dialog-title" ref={successTitle} tabIndex={-1} className="text-2xl font-editorial font-medium text-school-ink">
-                  Thank You, {formData.parentName || 'Parent'}!
+                <h4 id="admission-dialog-title" ref={whatsappTitle} tabIndex={-1} className="text-2xl font-editorial font-medium text-school-ink">
+                  Send your enquiry in WhatsApp
                 </h4>
                 <p className="text-sm text-school-muted max-w-sm mx-auto leading-relaxed">
-                  We have registered your admission inquiry. Our counselor will contact you within 24 working hours.
+                  Review your prefilled message in WhatsApp and tap Send to share it with the admissions team.
                 </p>
               </div>
 
-              <div className="rounded-school-card bg-school-ivory p-5 max-w-xs mx-auto text-left space-y-2.5 border border-school-line">
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-school-muted font-medium">Reference</span>
-                  <span className="font-mono font-bold text-school-navy">{applicationId}</span>
-                </div>
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-school-muted font-medium">Campus</span>
-                  <span className="font-medium text-school-ink">0478 282 2610</span>
-                </div>
-              </div>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="block font-semibold text-school-navy underline underline-offset-4">
+                Open WhatsApp
+              </a>
 
               <button
                 type="button"
@@ -107,25 +128,23 @@ const AdmissionModal: FC<AdmissionModalProps> = ({ isOpen, onClose }) => {
                   Schedule a Campus Visit
                 </h3>
                 <p className="text-sm text-school-muted mt-1.5 leading-relaxed">
-                  Leave your details and our admission counselor will contact you.
+                  Enter your details to prepare a WhatsApp message for our admissions team.
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
+              <form noValidate onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                 {/* Parent / Guardian Full Name */}
                 <div>
                   <label htmlFor="admission-parent" className="block text-sm font-bold text-school-ink mb-2">
                     Parent / Guardian Full Name
                   </label>
                   <input
-                    id="admission-parent"
+                    {...fieldProps('parentName')}
                     type="text"
-                    required
-                    value={formData.parentName}
-                    onChange={(e) => setFormData({ ...formData, parentName: e.target.value })}
                     placeholder="Enter parent or guardian name"
-                    className="w-full px-5 py-3.5 text-sm sm:text-base bg-school-paper border border-school-muted focus:outline-none focus:border-school-navy focus:ring-0 transition-colors placeholder:text-school-muted"
+                    className="w-full px-5 py-3.5 text-sm sm:text-base bg-school-paper border border-school-muted focus:outline-none focus:border-school-navy focus:ring-0 transition-colors placeholder:text-school-muted aria-invalid:border-red-700 aria-invalid:focus:border-red-700"
                   />
+                  <FieldError field="parentName" message={visibleError('parentName')} />
                 </div>
 
                 {/* Mobile Contact + Grade Row */}
@@ -134,25 +153,34 @@ const AdmissionModal: FC<AdmissionModalProps> = ({ isOpen, onClose }) => {
                     <label htmlFor="admission-phone" className="block text-sm font-bold text-school-ink mb-2">
                       Mobile Contact
                     </label>
-                    <input
-                      id="admission-phone"
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="Enter contact number"
-                      className="w-full px-5 py-3.5 text-sm sm:text-base bg-school-paper border border-school-muted focus:outline-none focus:border-school-navy focus:ring-0 transition-colors placeholder:text-school-muted"
-                    />
+                    <div className="flex overflow-hidden border border-school-muted bg-school-paper focus-within:border-school-navy has-aria-invalid:border-red-700">
+                      <span id="admission-phone-prefix" className="flex shrink-0 items-center border-r border-school-line bg-school-ivory px-3 text-sm text-school-navy">
+                        {mobileCountryCode}
+                      </span>
+                      <input
+                        {...fieldProps('phone')}
+                        type="tel"
+                        inputMode="numeric"
+                        autoComplete="tel-national"
+                        aria-describedby={visibleError('phone') ? 'admission-phone-prefix admission-phone-error' : 'admission-phone-prefix'}
+                        onChange={(event) => {
+                          const number = event.target.value.trimStart();
+                          const localNumber = number.startsWith(mobileCountryCode) ? number.slice(mobileCountryCode.length) : number;
+                          dispatch({ type: 'change', field: 'phone', value: localNumber.replace(/\D/g, '').slice(0, 10) });
+                        }}
+                        placeholder="10-digit number"
+                        className="min-w-0 flex-1 px-3 py-3.5 text-sm focus:outline-none sm:text-base"
+                      />
+                    </div>
+                    <FieldError field="phone" message={visibleError('phone')} />
                   </div>
                   <div>
                     <label htmlFor="admission-grade" className="block text-sm font-bold text-school-ink mb-2">
                       Grade of Admission
                     </label>
                     <select
-                      id="admission-grade"
-                      value={formData.grade}
-                      onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
-                      className="w-full px-5 py-3.5 text-sm sm:text-base bg-school-paper border border-school-muted focus:outline-none focus:border-school-navy focus:ring-0 transition-colors text-school-ink appearance-none cursor-pointer"
+                      {...fieldProps('grade')}
+                      className="w-full px-5 py-3.5 text-sm sm:text-base bg-school-paper border border-school-muted focus:outline-none focus:border-school-navy focus:ring-0 transition-colors text-school-ink appearance-none cursor-pointer aria-invalid:border-red-700 aria-invalid:focus:border-red-700"
                       style={{
                         backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
                         backgroundRepeat: 'no-repeat',
@@ -166,6 +194,7 @@ const AdmissionModal: FC<AdmissionModalProps> = ({ isOpen, onClose }) => {
                       <option value="Sr. Secondary - Science">Sr. Secondary – Science</option>
                       <option value="Sr. Secondary - Commerce">Sr. Secondary – Commerce</option>
                     </select>
+                    <FieldError field="grade" message={visibleError('grade')} />
                   </div>
                 </div>
 
@@ -175,14 +204,12 @@ const AdmissionModal: FC<AdmissionModalProps> = ({ isOpen, onClose }) => {
                     Email Address
                   </label>
                   <input
-                    id="admission-email"
+                    {...fieldProps('email')}
                     type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="Enter email address"
-                    className="w-full px-5 py-3.5 text-sm sm:text-base bg-school-paper border border-school-muted focus:outline-none focus:border-school-navy focus:ring-0 transition-colors placeholder:text-school-muted"
+                    className="w-full px-5 py-3.5 text-sm sm:text-base bg-school-paper border border-school-muted focus:outline-none focus:border-school-navy focus:ring-0 transition-colors placeholder:text-school-muted aria-invalid:border-red-700 aria-invalid:focus:border-red-700"
                   />
+                  <FieldError field="email" message={visibleError('email')} />
                 </div>
 
                 {/* Submit Button */}
@@ -190,7 +217,7 @@ const AdmissionModal: FC<AdmissionModalProps> = ({ isOpen, onClose }) => {
                   type="submit"
                   className="w-full inline-flex items-center justify-center gap-3 px-6 py-4 bg-school-navy hover:bg-[#071a38] text-white text-sm sm:text-base font-bold tracking-wide transition-all duration-300 cursor-pointer group mt-1"
                 >
-                  <span>Submit Application Enquiry</span>
+                  <span>Continue to WhatsApp</span>
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
               </form>

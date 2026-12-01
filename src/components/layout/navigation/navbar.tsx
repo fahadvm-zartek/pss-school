@@ -1,3 +1,4 @@
+import { schoolContact } from '@/constants/school-contact';
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import AppLink from '@/components/ui/navigation/app-link';
@@ -177,8 +178,8 @@ const Navbar: React.FC<NavbarProps> = ({
               <div className="relative z-10 w-full h-full flex flex-col items-center pt-3 lg:pt-3.5 xl:pt-4 px-1.5 sm:px-2">
                 {/* Top Social Icons */}
                 <div className="flex items-center justify-center gap-1.5 lg:gap-2 xl:gap-2.5 text-white/95 w-full">
-                  <button 
-                    onClick={() => onNavigate('Facebook Page')} 
+                  <AppLink
+                    href={schoolContact.facebook} target="_blank" rel="noopener noreferrer"
                     aria-label="Facebook"
                     title="Facebook"
                     className="w-5 h-5 lg:w-5.5 lg:h-5.5 xl:w-6 xl:h-6 rounded-full flex items-center justify-center hover:bg-white/15 hover:text-amber-300 transition-colors cursor-pointer"
@@ -186,9 +187,9 @@ const Navbar: React.FC<NavbarProps> = ({
                     <svg className="w-3 h-3 lg:w-3.5 lg:h-3.5 fill-current" viewBox="0 0 24 24">
                       <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
                     </svg>
-                  </button>
+                  </AppLink>
                   <a 
-                    href="https://www.instagram.com/psss.vayalar/" 
+                    href={schoolContact.instagram}
                     target="_blank" 
                     rel="noopener noreferrer"
                     aria-label="Instagram"
@@ -275,14 +276,14 @@ const Navbar: React.FC<NavbarProps> = ({
           <div className="mt-4 pt-3 border-t border-[#1a3d6e] flex items-center justify-between">
             <span className="text-xs text-slate-400 font-medium">Follow PSS School:</span>
             <div className="flex items-center gap-2.5">
-              <button 
-                onClick={() => { setMobileMenuOpen(false); onNavigate('Facebook Page'); }} 
+              <AppLink
+                href={schoolContact.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" onClick={() => setMobileMenuOpen(false)}
                 className="w-8 h-8 rounded-full bg-white/10 text-white hover:bg-[#0f2b5c] flex items-center justify-center transition-colors text-xs font-bold cursor-pointer"
               >
                 f
-              </button>
+              </AppLink>
               <a 
-                href="https://www.instagram.com/psss.vayalar/" 
+                href={schoolContact.instagram}
                 target="_blank" 
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)} 

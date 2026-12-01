@@ -3,7 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { FC } from 'react';
+import { useState, type FC } from 'react';
+import { useSchoolContent } from '@/services/use-school-content';
+import { eventsList } from '@/temp/events-data';
+import JournalDetails from '@/features/events/components/news-events/journal-details';
 import AcademicsSection from '@/features/academics/components/academics-section';
 import AdmissionsSection from '@/features/admissions/components/admissions-section';
 import CampusLifeSection from '@/features/campus-life/components/campus-life-section';
@@ -22,6 +25,9 @@ import Footer from '@/components/layout/footer/footer';
 import { useHomePage } from '../hooks/use-home-page';
 
 const HomePage: FC = () => {
+  const content = useSchoolContent();
+  const stories = content?.stories ?? eventsList;
+  const [journalView, setJournalView] = useState<{ title: string; date?: string; body?: string; image?: string } | null>(null);
   const {
     activeNav,
     comingSoonModalOpen,
@@ -35,7 +41,6 @@ const HomePage: FC = () => {
     searchModalOpen,
     setSearchModalOpen,
     handleNavigate,
-    handleOpenEvent,
     handleScrollToAbout
   } = useHomePage();
 
@@ -72,8 +77,9 @@ const HomePage: FC = () => {
 
         {/* News & Events Section */}
         <NewsEventsSection
-          onOpenEvent={handleOpenEvent}
-          onViewAllEvents={() => handleNavigate('School Events Calendar 2024-25')}
+          stories={stories}
+          calendar={content?.calendar}
+          onOpenEvent={(story) => setJournalView({ ...story, body: story.body || story.description })}
           onOpenLiveUpdates={() => setNoticeboardModalOpen(true)}
           onOpenAdmission={() => setAdmissionModalOpen(true)}
         />
@@ -101,12 +107,16 @@ const HomePage: FC = () => {
       <NoticeboardModal
         isOpen={noticeboardModalOpen}
         onClose={() => setNoticeboardModalOpen(false)}
-        onSelectNotice={(title) => {
+        notices={content?.notices}
+        onSelectNotice={(notice) => {
           setNoticeboardModalOpen(false);
-          setComingSoonPageTitle(`Circular: ${title}`);
-          setComingSoonModalOpen(true);
+          setJournalView(notice);
         }}
       />
+
+      {journalView && (
+        <JournalDetails view={journalView} onClose={() => setJournalView(null)} />
+      )}
 
       <SearchModal
         isOpen={searchModalOpen}

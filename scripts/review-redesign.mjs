@@ -31,6 +31,17 @@ await withBrowser(async ({ evaluate, click, key, screenshot, viewport, navigate,
     }
     console.log('PASS: seven destinations, active states, offsets, mobile closing, no overflow at ' + width + 'px.');
   }
+  await viewport(390, 844);
+  for (const [index, color] of ['rgb(15, 118, 110)', 'rgb(154, 52, 18)', 'rgb(109, 40, 217)'].entries()) {
+    const icon = `document.querySelectorAll("#campus-life-section article span")[${index}]`;
+    await evaluate(`window.scrollBy({ top: ${icon}.getBoundingClientRect().top - innerHeight * 0.45, behavior: "instant" })`);
+    await waitFor(() => evaluate(`getComputedStyle(${icon}).color === ${JSON.stringify(color)}`));
+    await evaluate('window.scrollBy({ top: innerHeight * 0.35, behavior: "instant" })');
+    await delay(100);
+    assert.equal(await evaluate(`getComputedStyle(${icon}).color`), color);
+  }
+  await evaluate('window.scrollTo({ top: 0, behavior: "instant" })');
+  await waitFor(() => evaluate('getComputedStyle(document.querySelector("#campus-life-section article span")).color === "rgb(15, 43, 92)"'));
   await viewport(1440);
   assert(await evaluate('!!document.querySelector("#about-section dl#institution-section")'));
   for (const id of ['institution-section', 'principal-message']) {
@@ -42,14 +53,68 @@ await withBrowser(async ({ evaluate, click, key, screenshot, viewport, navigate,
   assert(await evaluate('!document.getElementById("principal-full-message").hidden && document.getElementById("principal-full-message").innerText.includes("Dear Parents and Students")'));
   await navigate('#academics-section');
   await waitFor(() => evaluate('document.querySelector(\'nav[aria-label="Main navigation"] a[aria-current="location"]\')?.hash === "#academics-section"'));
-  await click('button[aria-label="Admission enquiry"]');
+  await click('#admissions-section button.school-button-light');
   await waitFor(() => evaluate('!!document.querySelector("[role=dialog]")'));
   await screenshot(folder + 'admission-dialog.png');
-  assert.equal(await evaluate('document.querySelector("[role=dialog] form").checkValidity()'), false, 'Required validation lost');
-  assert.equal(await evaluate('document.activeElement?.id'), 'admission-parent');
-  await evaluate('(() => { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set; for (const [id,value] of [["admission-parent","QA Parent"],["admission-phone","1234567890"],["admission-email","qa@example.test"]]) { const input = document.getElementById(id); set.call(input,value); input.dispatchEvent(new Event("input",{bubbles:true})); } })()');
-  await evaluate('document.querySelector("[role=dialog] form").requestSubmit()');
-  await waitFor(() => evaluate('document.getElementById("admission-dialog-title")?.textContent.includes("Thank You")'));
+  assert.equal(await evaluate('document.activeElement?.id'), "admission-parent");
+  const fill = (id, value) => evaluate(`(() => {
+    const input = document.getElementById(${JSON.stringify(id)});
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, ${JSON.stringify(value)});
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  })()`);
+  assert.equal(await evaluate('document.querySelectorAll("[aria-invalid=true]").length'), 0);
+  await evaluate('document.getElementById("admission-email").focus()');
+  await fill("admission-email", "invalid");
+  await key("Tab");
+  assert.equal(await evaluate('document.getElementById("admission-email-error")?.textContent'), "Enter a valid email address.");
+  await fill("admission-email", "qa@example.test");
+  assert.equal(await evaluate('document.getElementById("admission-email").getAttribute("aria-invalid")'), null);
+  await fill("admission-phone", "123");
+  assert.equal(await evaluate(`(() => {
+    const open = window.open;
+    let opened = false;
+    window.open = () => { opened = true; };
+    try { document.querySelector("[role=dialog] form").requestSubmit(); }
+    finally { window.open = open; }
+    return opened;
+  })()`), false);
+  assert.equal(await evaluate('document.activeElement?.id'), "admission-parent");
+  assert.equal(await evaluate('document.querySelectorAll("[aria-invalid=true]").length'), 2);
+  await fill("admission-parent", "QA Parent");
+  assert.equal(await evaluate('document.getElementById("admission-phone-prefix").textContent.trim()'), '+91');
+  await fill("admission-phone", "+91 12345 abc 67890 99");
+  assert.equal(await evaluate('document.getElementById("admission-phone").value'), '1234567890');
+  assert.equal(await evaluate('document.querySelectorAll("[aria-invalid=true]").length'), 0);
+  const enquiryUrl = new URL(await evaluate(`(() => {
+    const open = window.open;
+    let url;
+    window.open = (destination) => { url = destination; };
+    try {
+      document.querySelector("[role=dialog] form").requestSubmit();
+      return url ?? "";
+    } finally {
+      window.open = open;
+    }
+  })()`), "https://example.test");
+  assert.equal(enquiryUrl.origin, "https://wa.me");
+  assert.equal(enquiryUrl.pathname, "/919846213514");
+  assert.equal(enquiryUrl.searchParams.get('text'), [
+    "*Admission Enquiry | PSS Public School*",
+    "",
+    "Dear Admissions Team,",
+    "",
+    "I would like to enquire about admission to PSS Public School. Please find my details below.",
+    "",
+    "*Parent / Guardian Full Name:* QA Parent",
+    "*Mobile Contact:* +91 1234567890",
+    "*Grade of Admission:* Kindergarten (LKG / UKG)",
+    "*Email Address:* qa@example.test",
+    "",
+    "Could you please let me know the next steps in the admission process?",
+    "",
+    "Thank you for your time.",
+  ].join('\n'));
+  await waitFor(() => evaluate('document.getElementById("admission-dialog-title")?.textContent.includes("Send your enquiry in WhatsApp")'));
   assert.equal(await evaluate('document.activeElement?.id'), 'admission-dialog-title');
   assert.equal(await evaluate('document.querySelectorAll("#admission-dialog-title").length'), 1);
   await key('Tab');
@@ -85,7 +150,7 @@ await withBrowser(async ({ evaluate, click, key, screenshot, viewport, navigate,
   assert.equal(await evaluate('document.body.style.overflow'), '');
   await viewport(390, 844);
   const mobileDialogs = [
-    ['admission', () => click('button[aria-label="Admission enquiry"]')],
+    ['admission', () => click('#admissions-section button.school-button-light')],
     ['search', async () => { await click('button[aria-label="Toggle menu"]'); await click('#mobile-navigation button'); }],
     ['noticeboard', () => evaluate('[...document.querySelectorAll("#events-section button")].find(button=>button.innerText.includes("PSS Live Updates")).click()')],
     ['preview', () => evaluate('[...document.querySelectorAll("footer button")].find(button=>button.innerText.trim()==="Privacy Policy").click()')],

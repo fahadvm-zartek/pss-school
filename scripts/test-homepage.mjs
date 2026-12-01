@@ -6,10 +6,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
 try {
-  await server.ssrLoadModule('/src/features/home/utils/resolve-home-section.test.ts');
-  const { default: App } = await server.ssrLoadModule('/src/app/app.tsx');
-  const { default: Navbar } = await server.ssrLoadModule('/src/components/layout/navigation/navbar.tsx');
-  const { navItems } = await server.ssrLoadModule('/src/components/layout/navigation/navigation-config.ts');
+  await server.ssrLoadModule('/features/home/utils/resolve-home-section.test.ts');
+  const { default: App } = await server.ssrLoadModule('/app/app.tsx');
+  const { default: Navbar } = await server.ssrLoadModule('/components/layout/navigation/navbar.tsx');
+  const { navItems } = await server.ssrLoadModule('/components/layout/navigation/navigation-config.ts');
   const html = renderToStaticMarkup(React.createElement(App));
 
   test('every navbar destination exists exactly once on the homepage', () => {
