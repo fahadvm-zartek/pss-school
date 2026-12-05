@@ -2,11 +2,12 @@ import { schoolContact } from '@/constants/school-contact';
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import AppLink from '@/components/ui/navigation/app-link';
-import { navItems, valuesList } from './navigation-config';
+import { headerSectionLinks, pageLinks, valuesList } from './navigation-config';
 
 interface NavbarProps {
-  activeNav: string;
-  onNavigate: (page: string) => void;
+  activeNav?: string;
+  onNavigate?: (page: string) => void;
+  currentPage?: string;
   onOpenSearch?: () => void;
   onOpenRibbonModal?: () => void;
 }
@@ -14,12 +15,20 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({
   activeNav,
   onNavigate,
+  currentPage,
 }) => {
+  const homePath = currentPage ? '/' : '';
+  const enquiryClass = 'school-header-enquiry flex items-center gap-1 whitespace-nowrap rounded-full bg-white px-2.5 py-1.5 text-[11px] font-black text-slate-950 shadow-sm hover:bg-slate-100 sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs xl:px-5 xl:text-[13px]';
+  const enquiryLabel = <>
+    <span><span className="hidden sm:inline">Admission </span>Enquiry</span>
+    <ArrowUpRight aria-hidden="true" className="size-3 sm:size-3.5" />
+  </>;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
+    if (currentPage) return;
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
@@ -46,7 +55,7 @@ const Navbar: React.FC<NavbarProps> = ({
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [mobileMenuOpen]);
+  }, [currentPage, mobileMenuOpen]);
 
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -62,7 +71,7 @@ const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header 
-      className={`school-header fixed top-0 left-0 right-0 z-40 py-2 sm:py-2.5 px-2.5 sm:px-4 lg:px-6 pointer-events-none transition-transform duration-300 ease-in-out motion-reduce:transition-none focus-within:translate-y-0 ${
+      className={`school-header ${currentPage ? 'sticky' : 'fixed'} top-0 left-0 right-0 z-40 py-2 sm:py-2.5 px-2.5 sm:px-4 lg:px-6 pointer-events-none transition-transform duration-300 ease-in-out motion-reduce:transition-none focus-within:translate-y-0 ${
         visible 
           ? 'translate-y-0' 
           : '-translate-y-28 lg:-translate-y-[380px]'
@@ -75,7 +84,7 @@ const Navbar: React.FC<NavbarProps> = ({
         <div className="school-header-bar w-full bg-[#0f2b5c] text-white rounded-full px-2.5 sm:px-3 lg:px-3.5 py-1.5 sm:py-2 shadow-[0_8px_30px_rgba(0,0,0,0.22)] border border-[#1a3d6e] flex items-center justify-between gap-2 sm:gap-3 lg:gap-3.5 transition-all pointer-events-auto relative z-30">
           
           {/* 1. LOGO: Circular White Crest + School Title */}
-          <AppLink href="#home-section" aria-label="PSS Public School home"
+          <AppLink href={homePath + '#home-section'} aria-label="PSS Public School home"
             className="school-header-brand flex items-center gap-2 sm:gap-2.5 cursor-pointer group shrink-0 select-none pl-0.5"
           >
             <div className="school-header-crest w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center p-1 shadow-xs shrink-0 transition-transform group-hover:scale-105">
@@ -99,16 +108,17 @@ const Navbar: React.FC<NavbarProps> = ({
 
           {/* 2. HOME - CONTACT NAVIGATION LINKS (Responsive density for preview & full screens) */}
           <nav aria-label="Main navigation" className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 2xl:space-x-2.5 shrink min-w-0">
-            {navItems.map((item) => {
+            {headerSectionLinks.map((item) => {
               const isActive = activeNav === item.label;
+              const isCurrentPage = currentPage === '/events/' && item.sectionId === 'events-section';
               return (
                 <AppLink
                   key={item.label}
-                  href={'#' + item.sectionId}
-                  aria-current={isActive ? 'location' : undefined}
+                  href={isCurrentPage ? currentPage : homePath + '#' + item.sectionId}
+                  aria-current={isCurrentPage ? 'page' : isActive ? 'location' : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`text-[11px] lg:text-xs xl:text-[13px] 2xl:text-sm font-semibold tracking-wide transition-all px-2 lg:px-2.5 xl:px-3 py-1 lg:py-1.5 rounded-full cursor-pointer whitespace-nowrap ${
-                    isActive 
+                    isActive || isCurrentPage
                       ? 'bg-white/20 text-white font-bold shadow-xs' 
                       : 'text-slate-300 hover:text-white hover:bg-white/10'
                   }`}
@@ -117,17 +127,20 @@ const Navbar: React.FC<NavbarProps> = ({
                 </AppLink>
               );
             })}
+            {pageLinks.map(({ href, label, accessibleLabel }) => (
+              <AppLink key={href} href={href} aria-label={accessibleLabel} aria-current={currentPage === href ? 'page' : undefined} className="rounded-full px-2 py-1 text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/20 aria-[current=page]:text-white xl:px-3 xl:text-[13px]">
+                {label}
+              </AppLink>
+            ))}
           </nav>
 
           {/* 3. ADMISSION ENQUIRY: Positioned after navigation links */}
           <div className="school-header-actions flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              onClick={() => onNavigate('Admission Enquiry')}
-              className="school-header-enquiry bg-white hover:bg-slate-100 text-slate-950 font-black text-[11px] sm:text-xs xl:text-[13px] px-2.5 sm:px-4 xl:px-5 py-1.5 sm:py-2 rounded-full shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer whitespace-nowrap flex items-center gap-1 sm:gap-1.5 group/btn"
-            >
-              <span><span className="hidden sm:inline">Admission </span>Enquiry</span>
-              <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-700 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-            </button>
+            {currentPage ? (
+              <AppLink href="/#admissions-section" className={enquiryClass}>{enquiryLabel}</AppLink>
+            ) : (
+              <button type="button" onClick={() => onNavigate?.('Admission Enquiry')} className={enquiryClass}>{enquiryLabel}</button>
+            )}
 
             {/* Mobile / Tablet Hamburger Toggle */}
             <button
@@ -143,7 +156,7 @@ const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* 4. BANNER: Responsive and perfectly scaled, hanging in front (z-50) at the right end */}
-          <div className="hidden lg:block relative w-[94px] lg:w-[98px] xl:w-[108px] 2xl:w-[118px] h-10 shrink-0">
+          {!currentPage && <div className="hidden lg:block relative w-[94px] lg:w-[98px] xl:w-[108px] 2xl:w-[118px] h-10 shrink-0">
             <div className="absolute -top-3.5 right-0 w-full h-[315px] lg:h-[320px] xl:h-[335px] 2xl:h-[345px] z-50 select-none drop-shadow-[0_16px_32px_rgba(11,37,69,0.55)] transition-transform duration-300 hover:translate-y-1">
               {/* SVG Banner Shape with Gold Border and Swallowtail Inverted V Notch */}
               <svg 
@@ -201,7 +214,7 @@ const Navbar: React.FC<NavbarProps> = ({
                     </svg>
                   </a>
                   <button 
-                    onClick={() => onNavigate('YouTube Channel')} 
+                    onClick={() => onNavigate?.('YouTube Channel')}
                     aria-label="YouTube"
                     title="YouTube"
                     className="w-5 h-5 lg:w-5.5 lg:h-5.5 xl:w-6 xl:h-6 rounded-full flex items-center justify-center hover:bg-white/15 hover:text-amber-300 transition-colors cursor-pointer"
@@ -228,7 +241,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 </div>
               </div>
             </div>
-          </div>
+          </div>}
 
         </div>
       </div>
@@ -252,16 +265,17 @@ const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
-            {navItems.map((item) => {
+            {headerSectionLinks.map((item) => {
               const isActive = activeNav === item.label;
+              const isCurrentPage = currentPage === '/events/' && item.sectionId === 'events-section';
               return (
                 <AppLink
                   key={item.label}
-                  href={'#' + item.sectionId}
-                  aria-current={isActive ? 'location' : undefined}
+                  href={isCurrentPage ? currentPage : homePath + '#' + item.sectionId}
+                  aria-current={isCurrentPage ? 'page' : isActive ? 'location' : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-between cursor-pointer ${
-                    isActive
+                    isActive || isCurrentPage
                       ? 'bg-white/20 text-white font-bold'
                       : 'text-slate-300 hover:bg-white/10 hover:text-white'
                   }`}
@@ -271,6 +285,12 @@ const Navbar: React.FC<NavbarProps> = ({
                 </AppLink>
               );
             })}
+            {pageLinks.map(({ href, label, accessibleLabel }) => (
+              <AppLink key={href} href={href} aria-current={currentPage === href ? 'page' : undefined} onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/20 aria-[current=page]:text-white">
+                <span>{accessibleLabel ?? label}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </AppLink>
+            ))}
           </nav>
 
           <div className="mt-4 pt-3 border-t border-[#1a3d6e] flex items-center justify-between">
@@ -295,12 +315,12 @@ const Navbar: React.FC<NavbarProps> = ({
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                 </svg>
               </a>
-              <button 
-                onClick={() => { setMobileMenuOpen(false); onNavigate('YouTube Channel'); }} 
+              {onNavigate && <button
+                onClick={() => { setMobileMenuOpen(false); onNavigate('YouTube Channel'); }}
                 className="w-8 h-8 rounded-full bg-white/10 text-white hover:bg-[#0f2b5c] flex items-center justify-center transition-colors text-xs cursor-pointer"
               >
                 ▶
-              </button>
+              </button>}
             </div>
           </div>
         </div>

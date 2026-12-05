@@ -3,6 +3,7 @@ import type { FC } from 'react';
 import AppLink from '@/components/ui/navigation/app-link';
 import { schoolContact } from '@/constants/school-contact';
 import { quickLinks, resourceLinks } from './footer-config';
+import { disclosureLink } from '../navigation/navigation-config';
 
 interface FooterProps { onNavigate: (page: string) => void }
 
@@ -34,7 +35,9 @@ const Footer: FC<FooterProps> = ({ onNavigate }) => (
                 <button type="button" onClick={() => onNavigate(link)} className="text-sm text-white/75 hover:text-white hover:underline">{link}</button>
               )}
             </li>
-          ))}</ul></div>
+          ))}
+            <li><AppLink href={disclosureLink.href} className="text-sm text-white/75 hover:text-white hover:underline">{disclosureLink.label}</AppLink></li>
+          </ul></div>
         </div>
         <div className="lg:col-span-3">
           <h2 className="school-eyebrow mb-5 text-school-gold">The school office</h2>

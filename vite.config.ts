@@ -7,7 +7,7 @@ import { defineConfig, loadEnv, type Connect } from 'vite';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const frontendRoot = path.resolve(__dirname, 'src');
 const normalizePagePath: Connect.NextHandleFunction = (request, _response, next) => {
-  request.url = request.url?.replace(/^\/(admin|gallery|events)(?=\?|$)/, '/$1/');
+  request.url = request.url?.replace(/^\/(admin|gallery|events|mandatory-public-disclosure)(?=\?|$)/, '/$1/');
   next();
 };
 
@@ -36,6 +36,7 @@ export default defineConfig(({ mode }) => {
           path.resolve(frontendRoot, 'index.html'),
           path.resolve(frontendRoot, 'gallery/index.html'),
           path.resolve(frontendRoot, 'events/index.html'),
+          path.resolve(frontendRoot, 'mandatory-public-disclosure/index.html'),
           path.resolve(frontendRoot, 'admin/index.html'),
         ],
       },

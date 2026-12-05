@@ -12,7 +12,6 @@ export const resourceLinks = [
   'Circulars',
   'Academic Calendar',
   'Student Portal',
-  'Mandatory Disclosure',
   'Gallery',
   'Careers',
 ];

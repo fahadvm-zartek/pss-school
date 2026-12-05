@@ -51,7 +51,7 @@ const GalleryGrid: FC<GalleryGridProps> = ({ photos }) => {
             <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-3 pb-3 pt-8 text-xs font-semibold text-white sm:px-4 sm:pb-4 sm:text-sm">
               {title}
             </figcaption>
-            <button type="button" aria-label={`View photo: ${title}`} aria-haspopup="dialog" onClick={() => setSelectedIndex(index)} className="absolute inset-0 w-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white" />
+            <button type="button" aria-label={`View photo: ${title}`} aria-haspopup="dialog" onClick={() => setSelectedIndex(index)} className="absolute inset-0 w-full cursor-zoom-in rounded-[inherit] hover:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white" />
           </figure>
         ))}
       </div>
