@@ -27,7 +27,7 @@ const SearchModal: FC<SearchModalProps> = ({
 
   return (
     <ModalFrame onClose={onClose} titleId="search-dialog-title" className="max-w-2xl">
-      <h2 id="search-dialog-title" className="sr-only">Search PSS Public School</h2>
+      <h2 id="search-dialog-title" className="sr-only">Search Panickaveetil Sir Sebastian Senior Secondary School</h2>
       {/* Search Input Bar */}
         <div className="p-4 md:p-6 border-b border-school-line flex items-center gap-3">
           <Search className="w-5 h-5 text-school-navy shrink-0" />
@@ -111,7 +111,7 @@ const SearchModal: FC<SearchModalProps> = ({
         {/* Search Modal Footer */}
         <div className="px-6 py-3 bg-school-ivory border-t border-school-line flex items-center justify-between text-[11px] text-school-muted">
           <span>Press ESC or click outside to dismiss</span>
-          <span>Panickaveettil Sir Sebastian Public School</span>
+          <span>Panickaveetil Sir Sebastian Senior Secondary School</span>
         </div>
     </ModalFrame>
   );

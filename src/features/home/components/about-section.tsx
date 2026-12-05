@@ -20,7 +20,7 @@ const AboutSection: FC<AboutSectionProps> = ({ onKnowMore }) => (
           <h2 id="about-heading" className="font-editorial text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
             Rooted in values.<br /><span className="text-school-brass">Looking ahead.</span>
           </h2>
-          <p className="school-copy">Established in 1985, Panickaveettil Sir Sebastian Public School is a CBSE Senior Secondary school managed by the Panickaveettil Sir Sebestian Charitable Society.</p>
+          <p className="school-copy">Established in 1985, Panickaveetil Sir Sebastian Senior Secondary School is a CBSE Senior Secondary school managed by the Panickaveettil Sir Sebestian Charitable Society.</p>
           <p className="school-copy">We believe a good education develops the whole person. Academic learning, character, curiosity, and care for others are part of the same journey.</p>
           <p className="school-copy">School life extends beyond textbooks. Science activities, sport, art, and cultural programmes give students opportunities to ask questions, work together, express their ideas, and discover interests of their own.</p>
           <SectionAction onClick={onKnowMore} className="mt-2 self-start">The PSS story</SectionAction>

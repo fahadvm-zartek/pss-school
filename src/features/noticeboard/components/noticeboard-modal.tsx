@@ -124,7 +124,7 @@ const NoticeboardModal: FC<NoticeboardModalProps> = ({
 
         {/* Footer */}
         <div className="px-6 py-3.5 bg-school-ivory border-t border-school-line flex items-center justify-between text-xs text-school-muted shrink-0">
-          <span>Panickaveettil Sir Sebastian Public School • CBSE Affiliation No. {schoolAffiliation.number}</span>
+          <span>Panickaveetil Sir Sebastian Senior Secondary School • CBSE Affiliation No. {schoolAffiliation.number}</span>
           <button
             onClick={onClose}
             className="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-school-ink font-medium transition-colors"

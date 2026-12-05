@@ -48,7 +48,7 @@ const ComingSoonModal: FC<ComingSoonModalProps> = ({
             </div>
             <div>
               <span className="text-[10px] tracking-widest uppercase font-semibold text-school-gold">
-                PSS Public School
+                Panickaveetil Sir Sebastian Senior Secondary School
               </span>
               <h3 id="preview-dialog-title" className="text-lg font-editorial font-medium text-white leading-tight">
                 {pageTitle || 'Page Under Development'}

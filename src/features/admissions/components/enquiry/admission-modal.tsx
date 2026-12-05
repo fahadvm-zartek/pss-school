@@ -51,11 +51,11 @@ const AdmissionModal: FC<AdmissionModalProps> = ({ isOpen, onClose }) => {
       return;
     }
     const message = [
-      '*Admission Enquiry | PSS Public School*',
+      '*Admission Enquiry | Panickaveetil Sir Sebastian Senior Secondary School*',
       '',
       'Dear Admissions Team,',
       '',
-      'I would like to enquire about admission to PSS Public School. Please find my details below.',
+      'I would like to enquire about admission to Panickaveetil Sir Sebastian Senior Secondary School. Please find my details below.',
       '',
       `*Parent / Guardian Full Name:* ${formData.parentName.trim()}`,
       `*Mobile Contact:* ${mobileCountryCode} ${formData.phone}`,

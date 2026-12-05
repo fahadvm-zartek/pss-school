@@ -17,7 +17,7 @@ const Hero: FC<HeroProps> = ({
       <div className="hero-backdrop absolute inset-0 z-0">
         <img
           src="/assets/images/hero-campus-courtyard.jpg"
-          alt="PSS Public School courtyard and playground"
+          alt="Panickaveetil Sir Sebastian Senior Secondary School courtyard and playground"
           className="hero-photo w-full h-full object-cover object-center saturate-150"
           referrerPolicy="no-referrer"
         />
@@ -44,7 +44,7 @@ const Hero: FC<HeroProps> = ({
               PANICKAVEETIL<br />
               SIR SEBASTIAN
               <span className="mt-3 block font-sans text-xs sm:text-base lg:text-[17px] font-bold tracking-[0.2em] sm:tracking-[0.26em] text-slate-800">
-                PUBLIC SCHOOL
+                SENIOR SECONDARY SCHOOL
               </span>
             </h1>
 
@@ -59,7 +59,7 @@ const Hero: FC<HeroProps> = ({
             {/* Extended Educational Philosophy Paragraph */}
             <div className="hero-description pl-0 sm:pl-6 lg:pl-11 max-w-2xl pt-1 [@media(max-height:700px)]:hidden">
               <p className="text-xs sm:text-sm lg:text-base text-slate-600 leading-relaxed font-semibold">
-                At PSS Public School, we believe education is more than academic success. It is about nurturing curiosity, building character and empowering every child to discover their potential. Through a balanced blend of knowledge, values, creativity and real-world experiences, we prepare our students to face the future with confidence.
+                At Panickaveetil Sir Sebastian Senior Secondary School, we believe education is more than academic success. It is about nurturing curiosity, building character and empowering every child to discover their potential. Through a balanced blend of knowledge, values, creativity and real-world experiences, we prepare our students to face the future with confidence.
               </p>
             </div>
 

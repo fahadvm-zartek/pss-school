@@ -15,7 +15,7 @@ const PrincipalMessageSection: FC<PrincipalMessageSectionProps> = ({ onExploreSc
         <h2 id="principal-heading" className="school-eyebrow school-section-label mb-7 text-school-brass">From the principal's desk</h2>
           <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
             <figure className="mx-auto w-full max-w-lg overflow-hidden rounded-xl shadow-school-card md:self-center">
-              <img src={principalPortrait} alt="Mrs. Diana Jacob, Principal of PSS Public School" loading="lazy" width="826" height="615" className="block h-auto w-full" />
+              <img src={principalPortrait} alt="Mrs. Diana Jacob, Principal of Panickaveetil Sir Sebastian Senior Secondary School" loading="lazy" width="826" height="615" className="block h-auto w-full" />
             </figure>
             <div className="flex flex-col items-start justify-center py-1">
               <span className="school-eyebrow mb-4 rounded-full bg-school-brass/10 px-3 py-2 text-school-brass">A message to our community</span>
@@ -26,7 +26,7 @@ const PrincipalMessageSection: FC<PrincipalMessageSectionProps> = ({ onExploreSc
               </blockquote>
               <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-school-muted">
                 <p className="inline-flex items-center gap-2"><UserRound className="h-3.5 w-3.5" aria-hidden="true" />Mrs. Diana Jacob</p>
-                <p className="inline-flex items-center gap-2"><GraduationCap className="h-4 w-4" aria-hidden="true" />Principal, PSS Public School</p>
+                <p className="inline-flex items-center gap-2"><GraduationCap className="h-4 w-4" aria-hidden="true" />Principal, Panickaveetil Sir Sebastian Senior Secondary School</p>
               </div>
               <button type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-controls="principal-full-message" className="school-button">
                 {expanded ? 'Close full message' : 'Read full message'}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -7,11 +7,11 @@ export const aboutImages: readonly ImageStackItem[] = [
   { src: founderPhoto, alt: 'Portrait of the PSS founder', label: 'Our founder', width: 547, height: 738, fit: 'contain' },
   {
     src: '/assets/images/hero-campus-courtyard.jpg',
-    alt: 'PSS Public School courtyard and playground',
+    alt: 'Panickaveetil Sir Sebastian Senior Secondary School courtyard and playground',
     label: 'A place to learn',
     width: 1600,
     height: 893,
   },
   { src: managementPhoto, alt: 'Portrait representing the PSS management', label: 'School management', width: 585, height: 736, fit: 'contain' },
-  { src: principalPhoto, alt: 'Portrait of Mrs. Diana Jacob, Principal of PSS Public School', label: 'Our principal', width: 643, height: 901, fit: 'contain' },
+  { src: principalPhoto, alt: 'Portrait of Mrs. Diana Jacob, Principal of Panickaveetil Sir Sebastian Senior Secondary School', label: 'Our principal', width: 643, height: 901, fit: 'contain' },
 ];

@@ -90,7 +90,7 @@ const Navbar: React.FC<NavbarProps> = ({
             <div className="school-header-crest w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center p-1 shadow-xs shrink-0 transition-transform group-hover:scale-105">
               <img 
                 src="/assets/images/pss_logo.jpg" 
-                alt="PSS Public School Crest" 
+                alt=""
                 className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
               />

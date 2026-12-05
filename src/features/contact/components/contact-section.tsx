@@ -24,7 +24,7 @@ const ContactSection: FC = () => (
         </div>
         <div className="rounded-school-card bg-school-navy p-6 text-school-paper shadow-school-card sm:col-span-2 sm:p-8">
           <dt className="flex items-center gap-3 text-sm font-bold text-school-gold"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10"><MapPin className="h-5 w-5" aria-hidden="true" /></span>Visit</dt>
-          <dd className="mt-6 flex flex-wrap items-end justify-between gap-6"><address className="max-w-xs text-xl font-bold not-italic leading-relaxed">{schoolContact.address}</address><AppLink href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Panickaveettil Sir Sebastian Public School, Vayalar, Kerala')} target="_blank" rel="noopener noreferrer" className="school-button-light shrink-0">Find us on the map<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></AppLink></dd>
+          <dd className="mt-6 flex flex-wrap items-end justify-between gap-6"><address className="max-w-xs text-xl font-bold not-italic leading-relaxed">{schoolContact.address}</address><AppLink href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Panickaveetil Sir Sebastian Senior Secondary School, Vayalar, Kerala')} target="_blank" rel="noopener noreferrer" className="school-button-light shrink-0">Find us on the map<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></AppLink></dd>
         </div>
       </dl>
     </AnimatedSection>

@@ -64,7 +64,7 @@ const CampusLifeSection: FC = () => (
         <div className="image-zoom school-photo overflow-hidden shadow-school-card">
           <img
             src="/assets/images/hero-campus-courtyard.jpg"
-            alt="PSS Public School courtyard and playground"
+            alt="Panickaveetil Sir Sebastian Senior Secondary School courtyard and playground"
             loading="lazy"
             className="aspect-video w-full object-cover lg:aspect-[16/7]"
           />
