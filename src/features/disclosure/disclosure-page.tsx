@@ -22,13 +22,20 @@ const documents = [
 
 export default function DisclosurePage() {
   return (
-    <div className="bubbly-theme min-h-screen bg-school-ivory font-body text-school-ink">
+    <div className="bubbly-theme isolate min-h-screen bg-school-ivory font-body text-school-ink">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center"
+        style={{ backgroundImage: 'linear-gradient(180deg, rgb(245 242 234 / 88%), rgb(245 242 234 / 72%) 38%, rgb(245 242 234 / 45%)), url(/assets/images/hero-campus-courtyard.jpg)' }}
+      />
       <Navbar currentPage={disclosureLink.href} />
-      <main id="main-content" className="school-container py-12 sm:py-16">
-        <div className="mx-auto max-w-4xl">
-          <h1 id="disclosure-title" className="mb-8 font-editorial text-4xl leading-tight sm:text-6xl">
+      <main id="main-content" className="school-container pb-12 pt-6 sm:pb-16 sm:pt-8">
+        <header className="mx-auto flex min-h-40 max-w-4xl items-end py-8 text-school-navy sm:min-h-56 sm:py-10">
+          <h1 id="disclosure-title" className="max-w-4xl font-editorial text-4xl leading-tight sm:text-6xl">
             {disclosureLink.label}
           </h1>
+        </header>
+        <div className="mx-auto max-w-4xl">
           <div className="overflow-hidden rounded-school-panel border border-school-line bg-school-paper">
             <table aria-labelledby="disclosure-title" className="w-full text-left">
               <thead className="bg-school-navy text-white">
