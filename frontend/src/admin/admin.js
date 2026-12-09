@@ -245,7 +245,11 @@ function renderList() {
   }));
   byId('items').replaceChildren(...entries.slice((page - 1) * pageSize, page * pageSize).map((entry) => {
     const row = document.createElement('tr');
-    for (const [key] of columns) row.insertCell().append(recordValue(key, entry[key]));
+    for (const [key] of columns) {
+      const cell = row.insertCell();
+      cell.className = 'record-' + key;
+      cell.append(recordValue(key, entry[key]));
+    }
     const actions = row.insertCell();
     actions.className = 'record-actions';
     actions.append(
