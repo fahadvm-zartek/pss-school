@@ -48,7 +48,7 @@ const pageSize = 10;
 const search = byId('record-search');
 
 const columnsBySection = {
-  stories: [['title', 'Title'], ['date', 'Date'], ['category', 'Category']],
+  stories: [['image', 'Cover image'], ['title', 'Title'], ['date', 'Date'], ['category', 'Category']],
   notices: [['title', 'Title'], ['date', 'Date'], ['category', 'Category']],
   calendar: [['title', 'Event'], ['date', 'Date']],
   gallery: [['image', 'Photo'], ['title', 'Caption']],
