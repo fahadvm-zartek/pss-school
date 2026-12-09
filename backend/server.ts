@@ -28,6 +28,14 @@ const imageTypes = {
   'image/jpeg': { extension: 'jpg', matches: (file: Buffer) => file[0] === 255 && file[1] === 216 && file[2] === 255 },
   'image/png': { extension: 'png', matches: (file: Buffer) => file.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')) },
   'image/webp': { extension: 'webp', matches: (file: Buffer) => file.toString('ascii', 0, 4) === 'RIFF' && file.toString('ascii', 8, 12) === 'WEBP' },
+  'image/gif': { extension: 'gif', matches: (file: Buffer) => /^GIF8[79]a$/.test(file.toString('latin1', 0, 6)) },
+  'image/bmp': { extension: 'bmp', matches: (file: Buffer) => file.toString('latin1', 0, 2) === 'BM' },
+  'image/tiff': { extension: 'tiff', matches: (file: Buffer) => /^(49492a00|4d4d002a)$/.test(file.subarray(0, 4).toString('hex')) },
+  'image/avif': { extension: 'avif', matches: (file: Buffer) => /^ftyp(avif|avis)$/.test(file.toString('latin1', 4, 12)) },
+  'image/heic': { extension: 'heic', matches: (file: Buffer) => /^ftyp(heic|heix|hevc|hevx|mif1|msf1)$/.test(file.toString('latin1', 4, 12)) },
+  'image/heif': { extension: 'heif', matches: (file: Buffer) => /^ftyp(heic|heix|hevc|hevx|mif1|msf1)$/.test(file.toString('latin1', 4, 12)) },
+  'image/x-icon': { extension: 'ico', matches: (file: Buffer) => file.subarray(0, 4).toString('hex') === '00000100' },
+  'image/vnd.microsoft.icon': { extension: 'ico', matches: (file: Buffer) => file.subarray(0, 4).toString('hex') === '00000100' },
 };
 
 function validateEntry(collection: Collection, body: Record<string, unknown> | undefined, id: string) {
@@ -129,10 +137,10 @@ export function createApp({ directory, email, password, secureCookies = false, u
   });
 
   app.post('/api/admin/images', express.raw({ type: Object.keys(imageTypes), limit: '8mb' }), async (request, response, next) => {
-    const mime = request.get('Content-Type') ?? '';
+    const mime = request.get('Content-Type')?.split(';', 1)[0].trim().toLowerCase() ?? '';
     const type = Object.hasOwn(imageTypes, mime) ? imageTypes[mime as keyof typeof imageTypes] : null;
     if (!type || !Buffer.isBuffer(request.body) || !type.matches(request.body)) {
-      return response.status(400).json({ error: 'Upload a JPEG, PNG, or WebP image.' });
+      return response.status(400).json({ error: 'Upload a valid JPEG, PNG, WebP, GIF, BMP, TIFF, AVIF, HEIC, HEIF, or ICO image.' });
     }
     try {
       if (uploadImage) {

@@ -40,6 +40,7 @@ const deleteDialog = byId('delete-dialog');
 let content;
 let collection = 'stories';
 let editingId = null;
+const bulkUploads = new Map();
 let pendingDeletion = null;
 let busy = false;
 let page = 1;
@@ -282,6 +283,8 @@ for (const [id, direction] of [['previous-page', -1], ['next-page', 1]]) {
 function openEditor(entry) {
   const config = configurations[collection];
   editingId = entry?.id ?? null;
+  bulkUploads.clear();
+  const bulkGallery = collection === 'gallery' && !entry;
   byId('editor-title').textContent = (entry ? 'Edit ' : 'Add ') + config.singular;
   byId('fields').replaceChildren();
   for (const [name, label, type, max, required = true] of config.fields) {
@@ -306,12 +309,21 @@ function openEditor(entry) {
       input.placeholder = 'https://…';
       const uploadLabel = document.createElement('label');
       uploadLabel.htmlFor = 'image-file';
-      uploadLabel.textContent = 'Or upload an image (up to 8 MB)';
+      uploadLabel.textContent = bulkGallery ? 'Or upload photos (up to 8 MB each)' : 'Or upload an image (up to 8 MB)';
       const upload = document.createElement('input');
       upload.type = 'file';
-      upload.accept = 'image/jpeg,image/png,image/webp';
+      upload.accept = 'image/*';
+      upload.multiple = bulkGallery;
       upload.id = 'image-file';
-      upload.addEventListener('change', () => input.setCustomValidity(''));
+      upload.addEventListener('change', () => {
+        input.setCustomValidity('');
+        bulkUploads.clear();
+        if (bulkGallery) {
+          const title = byId('field-title');
+          title.required = upload.files.length < 2;
+          title.placeholder = title.required ? '' : 'Optional shared caption (defaults to file names)';
+        }
+      });
       input.addEventListener('input', () => input.setCustomValidity(''));
       byId('fields').append(uploadLabel, upload);
     }
@@ -359,13 +371,43 @@ editor.addEventListener('submit', (event) => {
   }
   const imageInput = byId('field-image');
   const upload = byId('image-file');
-  const file = upload?.files[0];
+  const files = Array.from(upload?.files ?? []);
+  const file = files[0];
+  const oversized = files.find((image) => image.size > 8 * 1024 * 1024);
+  if (oversized) {
+    report(oversized.name + ' exceeds the 8 MB limit.', true);
+    return;
+  }
   if (imageInput && !values.image.trim() && !file) {
     imageInput.setCustomValidity('Enter an image URL or upload an image.');
     imageInput.reportValidity();
     return;
   }
   perform(async () => {
+    if (files.length > 1) {
+      for (const photo of files) {
+        const saved = bulkUploads.get(photo);
+        if (saved?.published) continue;
+        try {
+          const uploaded = saved ?? await request('/api/admin/images', { method: 'POST', file: photo });
+          bulkUploads.set(photo, uploaded);
+          const title = values.title.trim() || photo.name.replace(/\.[^.]+$/, '').trim().slice(0, 200) || 'Gallery photo';
+          const entry = await request('/api/admin/gallery', { method: 'POST', data: { title, image: uploaded.image } });
+          bulkUploads.set(photo, { ...uploaded, published: true });
+          content.gallery = [entry, ...content.gallery];
+        } catch (error) {
+          renderList();
+          error.message = photo.name + ': ' + error.message;
+          throw error;
+        }
+      }
+      editorDialog.close();
+      page = 1;
+      renderList();
+      report(files.length + ' photos published to the school website.');
+      byId('add').focus();
+      return;
+    }
     if (file) {
       const uploaded = await request('/api/admin/images', { method: 'POST', file });
       values.image = uploaded.image;
