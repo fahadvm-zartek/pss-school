@@ -28,8 +28,8 @@ In development, run `npm run dev` separately and open
 `http://localhost:3000/admin/`. Sign in to add, edit, or remove journal stories,
 notices, calendar entries, and gallery photos. Story covers and gallery photos
 can use an HTTPS image URL or an uploaded JPEG, PNG, or WebP up to 8 MB.
-All frontend pages live in `src/`, including `src/admin/`. Copy the root
-`.env.example` to `.env.local` to configure Vite's backend origin.
+All frontend pages live in `frontend/src/`, including `frontend/src/admin/`. Copy
+`frontend/.env.example` to `frontend/.env.local` to configure Vite's backend origin.
 Backend credentials belong in `backend/.env`. When hosting the frontend on
 Vercel and the API on Render,
 rewrite `/api/:path*` and `/school-media/:path*` to the corresponding Render
@@ -86,7 +86,7 @@ WhatsApp enquiry form. `npm test` verifies destinations and active-link markup.
 ## Source structure
 
 ```text
-src/
+frontend/src/
   app/app.tsx                # Thin application composition
   components/layout/
     navigation/              # Shared header and navigation configuration
@@ -120,11 +120,11 @@ src/
   styles/globals.css         # Tailwind entry and global styles
   assets/                    # Bundled image imports
   main.tsx                   # React DOM bootstrap
-public/assets/               # Static images served at /assets/...
-public/fonts/                # Self-hosted typefaces and OFL licenses
+frontend/public/assets/               # Static images served at /assets/...
+frontend/public/fonts/                # Self-hosted typefaces and OFL licenses
 ```
 
-Use `@/` for imports from `src/`; Vite and TypeScript share the same alias.
+Use `@/` for imports from `frontend/src/`; Vite and TypeScript share the same alias.
 Keep feature-specific UI, hooks, types, and constants inside the owning feature.
 Only reusable components belong in `components/`, grouped by domain. Add service
 and provider folders when an integration actually needs them. Use kebab-case files,
@@ -134,24 +134,24 @@ typed `FC` components with default exports, and focused files under 500 lines.
 
 Read the applicable guides under `.agents/` before changing source. This project
 intentionally retains Vite. The guides' Next.js-specific `NextPage`, App Router,
-`Next Link`, and `useRouter` requirements do not apply here. `src/app/` contains
+`Next Link`, and `useRouter` requirements do not apply here. `frontend/src/app/` contains
 only application composition; interaction logic stays in features. If routing is
 introduced, provide shared Vite-compatible navigation controls.
 
 The editorial redesign preserves the original hero source, all seven section
 destinations, demo form submissions, required validation, and existing data.
-News and calendar records use static 2024 reference data in `src/temp/`.
+News and calendar records use static 2024 reference data in `frontend/src/temp/`.
 
 ## Visual system and browser checks
 
 Plus Jakarta Sans provides bold, expressive typography outside the hero.
-The reusable rounded theme in `src/styles/bubbly-theme.css` defines panel,
+The reusable rounded theme in `frontend/src/styles/bubbly-theme.css` defines panel,
 card, field, and pill shapes with subtle shadows. Explicit `.bubbly-theme`
 scopes cover the non-hero sections, navigation, footer, and dialogs.
 Navy, ivory, paper, muted sage, and brass tokens live in
-`src/styles/globals.css`. The hero retains Playfair Display and Plus Jakarta Sans
+`frontend/src/styles/globals.css`. The hero retains Playfair Display and Plus Jakarta Sans
 and is excluded from the new theme.
-Font definitions are in `src/styles/fonts.css`; licenses are in `public/fonts/`.
+Font definitions are in `frontend/src/styles/fonts.css`; licenses are in `frontend/public/fonts/`.
 Shared Motion reveals and dialog surfaces live in `components/animations/` and
 `components/ui/overlays/`. Dialogs support focus containment, Escape, and focus
 restoration while each feature retains its own state and submission logic.

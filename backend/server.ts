@@ -2,7 +2,7 @@ import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import express, { type ErrorRequestHandler, type Request, type Response } from 'express';
-import type { Collection, Content } from '../src/services/school-content-types.ts';
+import type { Collection, Content } from '../frontend/src/services/school-content-types.ts';
 import { initialContent } from './seed.ts';
 import { CloudinaryUploadError } from './cloudinary.ts';
 import { createFileContentStore, type ContentStore } from './content-store.ts';
@@ -84,7 +84,7 @@ export function createApp({ directory, email, password, secureCookies = false, u
     next();
   });
   app.get('/api/content', asyncRoute(async (_request, response) => response.set('Cache-Control', 'no-cache').json(await store.read())));
-  app.get('/school-media/principal-office.png', (_request, response) => response.sendFile(resolve(import.meta.dirname, '../src/assets/images/image.png')));
+  app.get('/school-media/principal-office.png', (_request, response) => response.sendFile(resolve(import.meta.dirname, '../frontend/src/assets/images/image.png')));
   app.use('/school-media', express.static(media, { immutable: true, maxAge: '1y', index: false }));
 
   app.use('/api/admin', (request, response, next) => {

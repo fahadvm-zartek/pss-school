@@ -13,7 +13,7 @@ export const withBrowser = async (run) => {
   const executable = process.env.CHROME_PATH || candidates.find(file => fs.existsSync(file));
   if (!executable) throw new Error('Set CHROME_PATH to a local Chromium browser to run browser checks.');
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'pss-qa-'));
-  const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
+  const server = await preview({ configFile: 'frontend/vite.config.ts', preview: { host: '127.0.0.1', port: 0 } });
   const base = 'http://127.0.0.1:' + server.httpServer.address().port;
   // This isolated, headless test profile contains no user data. The outer tool
   // sandbox still applies; Chromium's child sandbox cannot launch in this host.
@@ -89,3 +89,4 @@ export const withBrowser = async (run) => {
     await new Promise(resolve => server.httpServer.close(resolve));
   }
 };
+

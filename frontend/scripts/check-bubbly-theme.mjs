@@ -6,7 +6,7 @@ import { withBrowser } from './lib/browser.mjs';
 const folder = '.artifacts/bubbly-theme/';
 fs.mkdirSync(folder, { recursive: true });
 const baselineMode = process.argv.includes('--baseline');
-const heroFile = 'src/features/home/components/hero/index.tsx';
+const heroFile = 'frontend/src/features/home/components/hero/index.tsx';
 const hash = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const baselineFile = folder + 'hero-baseline.json';
 

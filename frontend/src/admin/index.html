@@ -33,6 +33,7 @@
       <div class="dashboard-main">
         <header class="dashboard-header">
           <div><h1 id="page-title" tabindex="-1">Dashboard</h1><p id="page-description">Manage content published on the school website.</p></div>
+          <button id="add" type="button" class="primary" hidden></button>
         </header>
         <div id="dashboard-status"></div>
         <div id="overview" class="overview">
@@ -50,33 +51,56 @@
           </div>
         </div>
         <div id="workspace" class="workspace" hidden>
-          <section class="panel" aria-labelledby="collection-title">
-            <div class="panel-heading">
-              <h2 id="collection-title"></h2>
-              <button id="add" type="button" class="primary"></button>
+          <div class="record-list">
+            <div class="panel record-search">
+              <input id="record-search" type="search" aria-label="Search records" placeholder="Search records">
             </div>
-            <ul id="items" class="items"></ul>
-            <p id="empty" hidden>No entries yet.</p>
-          </section>
-          <form id="editor" class="panel editor" hidden>
-            <h2 id="editor-title"></h2>
-            <div id="fields"></div>
-            <footer class="actions">
-              <button type="submit" class="primary">Publish</button>
-              <button id="cancel" type="button">Cancel</button>
-            </footer>
-          </form>
+            <section class="panel record-panel" aria-labelledby="page-title">
+              <div class="table-scroll">
+                <table class="record-table">
+                  <thead><tr id="record-head"></tr></thead>
+                  <tbody id="items"></tbody>
+                </table>
+              </div>
+              <p id="empty" hidden></p>
+              <footer class="record-footer">
+                <span id="record-count" role="status"></span>
+                <nav id="record-pages" aria-label="Record pages" hidden>
+                  <button id="previous-page" type="button">Previous</button>
+                  <span id="page-number"></span>
+                  <button id="next-page" type="button">Next</button>
+                </nav>
+              </footer>
+            </section>
+          </div>
         </div>
       </div>
     </section>
   </main>
-  <dialog id="delete-dialog" aria-labelledby="delete-title">
+  <dialog id="editor-dialog" aria-labelledby="editor-title">
+    <form id="editor">
+      <h2 id="editor-title"></h2>
+      <p id="editor-status" role="alert"></p>
+      <div id="fields"></div>
+      <footer class="actions">
+        <button type="submit" class="primary">Publish</button>
+        <button id="cancel" type="button">Cancel</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="entry-dialog" aria-labelledby="entry-title">
+    <h2 id="entry-title"></h2>
+    <dl id="entry-details"></dl>
+    <form method="dialog"><button autofocus>Close</button></form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name delete-warning">
     <form method="dialog">
-      <h2 id="delete-title">Remove this entry?</h2>
+      <h2 id="delete-title">Delete this entry?</h2>
       <p id="delete-name"></p>
+      <p id="delete-warning">This removes the entry from the school website and cannot be undone.</p>
       <div class="actions">
         <button value="cancel" autofocus>Cancel</button>
-        <button value="delete" class="danger">Remove</button>
+        <button id="confirm-delete" type="button">Delete entry</button>
       </div>
     </form>
   </dialog>

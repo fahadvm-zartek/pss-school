@@ -1,6 +1,6 @@
 ﻿const configurations = {
   stories: {
-    label: 'Journal stories', singular: 'story', icon: '▤',
+    label: 'Events', singular: 'event', icon: '▤',
     fields: [
       ['title', 'Title', 'text', 200],
       ['date', 'Display date', 'text', 30],
@@ -17,7 +17,6 @@
       ['date', 'Display date', 'text', 30],
       ['category', 'Category', ['Academic', 'Admission', 'Event', 'General']],
       ['body', 'Notice details (optional)', 'textarea', 12000, false],
-      ['isNew', 'Show New label', 'checkbox'],
     ],
   },
   calendar: {
@@ -34,6 +33,8 @@ const byId = (id) => document.getElementById(id);
 const login = byId('login');
 const dashboard = byId('dashboard');
 const editor = byId('editor');
+const editorDialog = byId('editor-dialog');
+const editorStatus = byId('editor-status');
 const status = byId('status');
 const deleteDialog = byId('delete-dialog');
 let content;
@@ -41,9 +42,25 @@ let collection = 'stories';
 let editingId = null;
 let pendingDeletion = null;
 let busy = false;
+let page = 1;
+const pageSize = 10;
+const search = byId('record-search');
+
+const columnsBySection = {
+  stories: [['title', 'Title'], ['date', 'Date'], ['category', 'Category']],
+  notices: [['title', 'Title'], ['date', 'Date'], ['category', 'Category']],
+  calendar: [['title', 'Event'], ['date', 'Date']],
+  gallery: [['image', 'Photo'], ['title', 'Caption']],
+};
+
+const recordIcons = {
+  View: '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/>',
+  Edit: '<path d="m14 6 4 4M4 20l4-.8L20 7a2.8 2.8 0 0 0-4-4L4.8 15.8 4 20Z"/>',
+  Delete: '<path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"/>',
+};
 
 function report(message = '', error = false) {
-  status.textContent = message;
+  (editorDialog.open ? editorStatus : status).textContent = message;
   status.dataset.error = String(error);
 }
 
@@ -68,7 +85,7 @@ async function request(path, { method = 'GET', data, file } = {}) {
 }
 
 function showLogin() {
-  editor.hidden = true;
+  editorDialog.close();
   dashboard.hidden = true;
   login.hidden = false;
   byId('password').value = '';
@@ -111,10 +128,13 @@ function addIcon(button, symbol) {
 
 function navigate(section, moveFocus = true) {
   collection = section;
+  page = 1;
+  search.value = '';
   const overview = section === 'overview';
   byId('overview').hidden = !overview;
   byId('workspace').hidden = overview;
-  editor.hidden = true;
+  byId('add').hidden = overview;
+  editorDialog.close();
   byId('page-title').textContent = overview ? 'Dashboard' : configurations[section].label;
   byId('page-description').textContent = overview ? 'Manage content published on the school website.' : 'Manage published entries.';
   for (const button of byId('collections').children) {
@@ -170,38 +190,93 @@ function renderOverview() {
   }));
 }
 
+function recordAction(action, entry, handler) {
+  const label = action + ' ' + entry.title;
+  const button = actionButton('', handler, label);
+  button.className = action === 'Delete' ? 'record-action danger' : 'record-action';
+  button.title = label;
+  button.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" ' +
+    'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' +
+    'aria-hidden="true">' + recordIcons[action] + '</svg>';
+  return button;
+}
+
+function recordValue(key, value) {
+  if (key === 'image' && value) {
+    const image = document.createElement('img');
+    image.src = value;
+    image.alt = '';
+    image.loading = 'lazy';
+    return image;
+  }
+  return typeof value === 'boolean' ? (value ? 'Yes' : 'No') : (value || '?');
+}
+
+function viewEntry(entry) {
+  byId('entry-title').textContent = entry.title;
+  byId('entry-details').replaceChildren(...configurations[collection].fields
+    .filter(([key]) => key !== 'title' && entry[key] != null && entry[key] !== '')
+    .flatMap(([key, label]) => {
+      const term = document.createElement('dt');
+      const value = document.createElement('dd');
+      term.textContent = label;
+      value.append(recordValue(key, entry[key]));
+      return [term, value];
+    }));
+  byId('entry-dialog').showModal();
+}
+
 function renderList() {
   const config = configurations[collection];
-  byId('collection-title').textContent = config.label;
-  byId('add').textContent = 'Add ' + config.singular;
-  const entries = content[collection];
-  byId('items').replaceChildren(...entries.map((entry) => {
-    const item = document.createElement('li');
-    if (entry.image) {
-      const image = document.createElement('img');
-      image.src = entry.image;
-      image.alt = '';
-      image.loading = 'lazy';
-      item.append(image);
-    }
-    const details = document.createElement('div');
-    const title = document.createElement('strong');
-    const metadata = document.createElement('small');
-    title.textContent = entry.title;
-    metadata.textContent = [entry.date, entry.category].filter(Boolean).join(' / ');
-    details.append(title, metadata);
-    item.append(details,
-      actionButton('Edit', () => openEditor(entry), 'Edit ' + entry.title),
-      actionButton('Remove', () => {
+  const columns = columnsBySection[collection];
+  byId('add').textContent = '+ Add ' + config.singular;
+  const term = search.value.trim().toLowerCase();
+  const entries = content[collection].filter((entry) =>
+    [entry.title, entry.date, entry.category].some((value) => value?.toLowerCase().includes(term)));
+  const pageCount = Math.max(1, Math.ceil(entries.length / pageSize));
+  page = Math.min(page, pageCount);
+
+  byId('record-head').replaceChildren(...[...columns.map(([, label]) => label), 'Actions'].map((label) => {
+    const heading = document.createElement('th');
+    heading.scope = 'col';
+    heading.textContent = label;
+    return heading;
+  }));
+  byId('items').replaceChildren(...entries.slice((page - 1) * pageSize, page * pageSize).map((entry) => {
+    const row = document.createElement('tr');
+    for (const [key] of columns) row.insertCell().append(recordValue(key, entry[key]));
+    const actions = row.insertCell();
+    actions.className = 'record-actions';
+    actions.append(
+      recordAction('View', entry, () => viewEntry(entry)),
+      recordAction('Edit', entry, () => openEditor(entry)),
+      recordAction('Delete', entry, () => {
         pendingDeletion = { id: entry.id, collection };
         byId('delete-name').textContent = entry.title;
         deleteDialog.returnValue = 'cancel';
         deleteDialog.showModal();
-      }, 'Remove ' + entry.title),
+      }),
     );
-    return item;
+    return row;
   }));
-  byId('empty').hidden = entries.length > 0;
+  const empty = byId('empty');
+  empty.hidden = entries.length > 0;
+  empty.textContent = term ? 'No matching records.' : 'No entries yet.';
+  byId('record-count').textContent = entries.length + (entries.length === 1 ? ' record' : ' records');
+  byId('record-pages').hidden = entries.length === 0;
+  byId('page-number').textContent = 'Page ' + page + ' of ' + pageCount;
+  byId('previous-page').setAttribute('aria-disabled', String(page === 1));
+  byId('next-page').setAttribute('aria-disabled', String(page === pageCount));
+}
+
+search.addEventListener('input', () => { page = 1; renderList(); });
+for (const [id, direction] of [['previous-page', -1], ['next-page', 1]]) {
+  const button = byId(id);
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    page += direction;
+    renderList();
+  });
 }
 
 function openEditor(entry) {
@@ -223,11 +298,8 @@ function openEditor(entry) {
       input.type = type === 'image' ? 'text' : type;
     }
     if (max) input.maxLength = max;
-    if (type === 'checkbox') input.checked = Boolean(entry?.[name]);
-    else {
-      input.value = entry?.[name] ?? (choice ? type[0] : '');
-      input.required = required && type !== 'image';
-    }
+    input.value = entry?.[name] ?? (choice ? type[0] : '');
+    input.required = required && type !== 'image';
     byId('fields').append(caption, input);
     if (type === 'image') {
       caption.textContent = label + ' URL';
@@ -244,7 +316,9 @@ function openEditor(entry) {
       byId('fields').append(uploadLabel, upload);
     }
   }
-  editor.hidden = false;
+  editorStatus.textContent = '';
+  status.textContent = '';
+  editorDialog.showModal();
   byId('field-title').focus();
 }
 
@@ -280,7 +354,9 @@ login.addEventListener('submit', (event) => {
 editor.addEventListener('submit', (event) => {
   event.preventDefault();
   const values = Object.fromEntries(new FormData(editor));
-  if (byId('field-isNew')) values.isNew = byId('field-isNew').checked;
+  if (collection === 'notices') {
+    values.isNew = content.notices.find((notice) => notice.id === editingId)?.isNew ?? false;
+  }
   const imageInput = byId('field-image');
   const upload = byId('image-file');
   const file = upload?.files[0];
@@ -301,13 +377,14 @@ editor.addEventListener('submit', (event) => {
     content[collection] = editingId
       ? content[collection].map((item) => item.id === editingId ? entry : item)
       : [entry, ...content[collection]];
-    editor.hidden = true;
+    editorDialog.close();
     renderList();
     report('Published to the school website.');
     requestAnimationFrame(() => byId('add').focus());
   });
 });
 
+byId('confirm-delete').addEventListener('click', () => deleteDialog.close('delete'));
 deleteDialog.addEventListener('close', () => {
   const entry = pendingDeletion;
   pendingDeletion = null;
@@ -315,7 +392,7 @@ deleteDialog.addEventListener('close', () => {
   perform(async () => {
     await request('/api/admin/' + entry.collection + '/' + encodeURIComponent(entry.id), { method: 'DELETE' });
     content[entry.collection] = content[entry.collection].filter(({ id }) => id !== entry.id);
-    if (editingId === entry.id) editor.hidden = true;
+    if (editingId === entry.id) editorDialog.close();
     renderList();
     report('Entry removed.');
     requestAnimationFrame(() => byId('add').focus());
@@ -323,7 +400,8 @@ deleteDialog.addEventListener('close', () => {
 });
 
 byId('add').addEventListener('click', () => openEditor());
-byId('cancel').addEventListener('click', () => { editor.hidden = true; byId('add').focus(); });
+byId('cancel').addEventListener('click', () => editorDialog.close());
+editorDialog.addEventListener('cancel', (event) => { if (busy) event.preventDefault(); });
 byId('logout').addEventListener('click', () => perform(async () => {
   await request('/api/admin/logout', { method: 'POST' });
   showLogin();

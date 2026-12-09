@@ -29,7 +29,7 @@ export default defineConfig(({ mode }) => {
       },
     ],
     build: {
-      outDir: path.resolve(__dirname, 'dist'),
+      outDir: path.resolve(__dirname, '../dist'),
       emptyOutDir: true,
       rolldownOptions: {
         input: [

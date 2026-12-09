@@ -4,18 +4,18 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "vite --config frontend/vite.config.ts --port=3000 --host=0.0.0.0",
+    "build": "vite build --config frontend/vite.config.ts",
+    "preview": "vite preview --config frontend/vite.config.ts",
     "clean": "node -e \"require('node:fs').rmSync('dist', {recursive:true, force:true})\"",
     "lint": "tsc --noEmit",
-    "test": "node scripts/test-homepage.mjs",
+    "test": "node frontend/scripts/test-homepage.mjs",
     "backend": "node backend/index.ts",
     "test:backend": "node --test backend/server.test.ts",
-    "test:browser": "node scripts/review-redesign.mjs",
-    "test:images": "node scripts/test-image-stack.mjs",
-    "test:gestures": "node scripts/test-card-gestures.mjs",
-    "test:theme": "node scripts/check-bubbly-theme.mjs"
+    "test:browser": "node frontend/scripts/review-redesign.mjs",
+    "test:images": "node frontend/scripts/test-image-stack.mjs",
+    "test:gestures": "node frontend/scripts/test-card-gestures.mjs",
+    "test:theme": "node frontend/scripts/check-bubbly-theme.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -1,8 +1,8 @@
-import { eventsList } from '../src/temp/events-data.ts';
-import { SAMPLE_NOTICES } from '../src/temp/notices-data.ts';
-import { augustDays } from '../src/temp/calendar-data.ts';
-import { galleryPhotos } from '../src/features/gallery/constants/gallery-photos.ts';
-import type { Content } from '../src/services/school-content-types.ts';
+import { eventsList } from '../frontend/src/temp/events-data.ts';
+import { SAMPLE_NOTICES } from '../frontend/src/temp/notices-data.ts';
+import { augustDays } from '../frontend/src/temp/calendar-data.ts';
+import { galleryPhotos } from '../frontend/src/features/gallery/constants/gallery-photos.ts';
+import type { Content } from '../frontend/src/services/school-content-types.ts';
 
 export const initialContent: Content = {
   stories: eventsList,

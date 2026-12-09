@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Content } from '../src/services/school-content-types.ts';
+import type { Content } from '../frontend/src/services/school-content-types.ts';
 import { initialContent } from './seed.ts';
 
 export interface ContentStore {

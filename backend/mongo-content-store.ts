@@ -1,5 +1,5 @@
 import { MongoClient } from 'mongodb';
-import type { Content } from '../src/services/school-content-types.ts';
+import type { Content } from '../frontend/src/services/school-content-types.ts';
 import type { ContentStore } from './content-store.ts';
 
 interface ContentDocument {

@@ -11,8 +11,8 @@ const GalleryPage: FC = () => {
   const includedImages = new Set(galleryPhotos.map(({ image }) => image));
   const includedIds = new Set(galleryPhotos.map(({ id }) => id));
   const photos = [
-    ...galleryPhotos,
     ...publishedPhotos.filter(({ id, image }) => !includedIds.has(id) && !includedImages.has(image)),
+    ...galleryPhotos,
   ];
 
   return (

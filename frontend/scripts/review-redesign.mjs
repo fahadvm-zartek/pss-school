@@ -7,7 +7,7 @@ const folder = '.artifacts/redesign/';
 fs.mkdirSync(folder, { recursive: true });
 const baseline = fs.existsSync(folder + 'baseline.json') ? JSON.parse(fs.readFileSync(folder + 'baseline.json', 'utf8')) : null;
 if (baseline) {
-  const hero = fs.readFileSync('src/features/home/components/hero/index.tsx', 'utf8').replace('school-section-label text-xs', 'text-xs');
+  const hero = fs.readFileSync('frontend/src/features/home/components/hero/index.tsx', 'utf8').replace('school-section-label text-xs', 'text-xs');
   assert.equal(crypto.createHash('sha256').update(hero).digest('hex'), baseline.hero, 'Hero layout/content must remain unchanged apart from the shared heading line');
 }
 

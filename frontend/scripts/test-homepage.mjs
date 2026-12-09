@@ -4,7 +4,7 @@ import { createServer } from 'vite';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+const server = await createServer({ configFile: 'frontend/vite.config.ts', server: { middlewareMode: true }, appType: 'custom' });
 try {
   await server.ssrLoadModule('/features/home/utils/resolve-home-section.test.ts');
   const { default: App } = await server.ssrLoadModule('/app/app.tsx');
