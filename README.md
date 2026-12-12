@@ -27,7 +27,7 @@ npm run backend
 In development, run `npm run dev` separately and open
 `http://localhost:3000/admin/`. Sign in to add, edit, or remove journal stories,
 notices, calendar entries, and gallery photos. Story covers and gallery photos
-can use an HTTPS image URL or an uploaded JPEG, PNG, or WebP up to 8 MB.
+accept JPEG, PNG, or WebP uploads up to 8 MB each.
 All frontend pages live in `frontend/src/`, including `frontend/src/admin/`. Copy
 `frontend/.env.example` to `frontend/.env.local` to configure Vite's backend origin.
 Backend credentials belong in `backend/.env`. When hosting the frontend on

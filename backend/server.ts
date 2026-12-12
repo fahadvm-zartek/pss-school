@@ -159,7 +159,7 @@ export function createApp({ directory, email, password, secureCookies = false, u
     const { collection } = request.params;
     if (!isCollection(collection)) return response.sendStatus(404);
     const entry = validateEntry(collection, request.body, randomUUID());
-    if (!entry) return response.status(400).json({ error: 'Check the required fields and use a valid image URL or upload.' });
+    if (!entry) return response.status(400).json({ error: 'Check the required fields and any uploaded images.' });
     await store.update((content) => ({ ...content, [collection]: [entry, ...content[collection]] }));
     response.status(201).json(entry);
   }));
@@ -167,14 +167,14 @@ export function createApp({ directory, email, password, secureCookies = false, u
     const { collection, id } = request.params;
     if (!isCollection(collection)) return response.sendStatus(404);
     const entry = validateEntry(collection, request.body, id);
-    if (!entry) return response.status(400).json({ error: 'Check the required fields and use a valid image URL or upload.' });
+    if (!entry) return response.status(400).json({ error: 'Check the required fields and any uploaded images.' });
     const updated = await store.update((content) => {
       if (!content[collection].some((item) => item.id === id)) return;
       if (!entry) return content;
       return { ...content, [collection]: content[collection].map((item) => item.id === id ? entry : item) };
     });
     if (!updated) return response.sendStatus(404);
-    if (!entry) return response.status(400).json({ error: 'Check the required fields and use a valid image URL or upload.' });
+    if (!entry) return response.status(400).json({ error: 'Check the required fields and any uploaded images.' });
     response.json(entry);
   }));
   app.delete('/api/admin/:collection/:id', asyncRoute(async (request, response) => {

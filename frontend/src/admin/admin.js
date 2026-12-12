@@ -7,7 +7,7 @@
       ['category', 'Category', 'text', 60],
       ['description', 'Card summary', 'textarea', 600],
       ['body', 'Full story (optional)', 'textarea', 12000, false],
-      ['image', 'Cover image', 'image', 2048],
+      ['image', 'Cover image', 'image'],
     ],
   },
   notices: {
@@ -25,7 +25,7 @@
   },
   gallery: {
     label: 'Gallery photos', singular: 'photo', icon: '▧',
-    fields: [['title', 'Photo caption', 'text', 200], ['image', 'Photo', 'image', 2048]],
+    fields: [['title', 'Photo caption', 'text', 200], ['image', 'Photo', 'image']],
   },
 };
 
@@ -40,7 +40,7 @@ const deleteDialog = byId('delete-dialog');
 let content;
 let collection = 'stories';
 let editingId = null;
-const bulkUploads = new Map();
+const uploads = new Map();
 let pendingDeletion = null;
 let busy = false;
 let page = 1;
@@ -287,7 +287,7 @@ for (const [id, direction] of [['previous-page', -1], ['next-page', 1]]) {
 function openEditor(entry) {
   const config = configurations[collection];
   editingId = entry?.id ?? null;
-  bulkUploads.clear();
+  uploads.clear();
   const bulkGallery = collection === 'gallery' && !entry;
   byId('editor-title').textContent = (entry ? 'Edit ' : 'Add ') + config.singular;
   byId('fields').replaceChildren();
@@ -296,41 +296,39 @@ function openEditor(entry) {
     const choice = Array.isArray(type);
     const input = document.createElement(choice ? 'select' : type === 'textarea' ? 'textarea' : 'input');
     input.id = 'field-' + name;
+    if (type === 'image') {
+      input.id = 'image-file';
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.multiple = bulkGallery;
+      input.required = !entry?.image;
+      caption.htmlFor = input.id;
+      caption.textContent = bulkGallery
+        ? 'Upload photos (up to 8 MB each)'
+        : label + (input.required ? ' (up to 8 MB)' : ' (leave blank to keep current image, up to 8 MB)');
+      input.addEventListener('change', () => {
+        uploads.clear();
+        if (bulkGallery) {
+          const title = byId('field-title');
+          title.required = input.files.length < 2;
+          title.placeholder = title.required ? '' : 'Optional shared caption (defaults to file names)';
+        }
+      });
+      byId('fields').append(caption, input);
+      continue;
+    }
     input.name = name;
     caption.htmlFor = input.id;
     caption.textContent = label;
     if (choice) {
       for (const value of type) input.append(new Option(value, value));
     } else if (type !== 'textarea') {
-      input.type = type === 'image' ? 'text' : type;
+      input.type = type;
     }
     if (max) input.maxLength = max;
     input.value = entry?.[name] ?? (choice ? type[0] : '');
-    input.required = required && type !== 'image';
+    input.required = required;
     byId('fields').append(caption, input);
-    if (type === 'image') {
-      caption.textContent = label + ' URL';
-      input.placeholder = 'https://…';
-      const uploadLabel = document.createElement('label');
-      uploadLabel.htmlFor = 'image-file';
-      uploadLabel.textContent = bulkGallery ? 'Or upload photos (up to 8 MB each)' : 'Or upload an image (up to 8 MB)';
-      const upload = document.createElement('input');
-      upload.type = 'file';
-      upload.accept = 'image/*';
-      upload.multiple = bulkGallery;
-      upload.id = 'image-file';
-      upload.addEventListener('change', () => {
-        input.setCustomValidity('');
-        bulkUploads.clear();
-        if (bulkGallery) {
-          const title = byId('field-title');
-          title.required = upload.files.length < 2;
-          title.placeholder = title.required ? '' : 'Optional shared caption (defaults to file names)';
-        }
-      });
-      input.addEventListener('input', () => input.setCustomValidity(''));
-      byId('fields').append(uploadLabel, upload);
-    }
   }
   editorStatus.textContent = '';
   status.textContent = '';
@@ -373,7 +371,6 @@ editor.addEventListener('submit', (event) => {
   if (collection === 'notices') {
     values.isNew = content.notices.find((notice) => notice.id === editingId)?.isNew ?? false;
   }
-  const imageInput = byId('field-image');
   const upload = byId('image-file');
   const files = Array.from(upload?.files ?? []);
   const file = files[0];
@@ -382,22 +379,17 @@ editor.addEventListener('submit', (event) => {
     report(oversized.name + ' exceeds the 8 MB limit.', true);
     return;
   }
-  if (imageInput && !values.image.trim() && !file) {
-    imageInput.setCustomValidity('Enter an image URL or upload an image.');
-    imageInput.reportValidity();
-    return;
-  }
   perform(async () => {
     if (files.length > 1) {
       for (const photo of files) {
-        const saved = bulkUploads.get(photo);
+        const saved = uploads.get(photo);
         if (saved?.published) continue;
         try {
           const uploaded = saved ?? await request('/api/admin/images', { method: 'POST', file: photo });
-          bulkUploads.set(photo, uploaded);
+          uploads.set(photo, uploaded);
           const title = values.title.trim() || photo.name.replace(/\.[^.]+$/, '').trim().slice(0, 200) || 'Gallery photo';
           const entry = await request('/api/admin/gallery', { method: 'POST', data: { title, image: uploaded.image } });
-          bulkUploads.set(photo, { ...uploaded, published: true });
+          uploads.set(photo, { ...uploaded, published: true });
           content.gallery = [entry, ...content.gallery];
         } catch (error) {
           renderList();
@@ -413,10 +405,11 @@ editor.addEventListener('submit', (event) => {
       return;
     }
     if (file) {
-      const uploaded = await request('/api/admin/images', { method: 'POST', file });
+      const uploaded = uploads.get(file) ?? await request('/api/admin/images', { method: 'POST', file });
+      uploads.set(file, uploaded);
       values.image = uploaded.image;
-      imageInput.value = uploaded.image;
-      upload.value = '';
+    } else if (upload && editingId) {
+      values.image = content[collection].find((item) => item.id === editingId)?.image;
     }
     const path = '/api/admin/' + collection + (editingId ? '/' + encodeURIComponent(editingId) : '');
     const entry = await request(path, { method: editingId ? 'PUT' : 'POST', data: values });
